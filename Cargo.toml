@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/headroom-scenario"]
+members = ["crates/headroom-scenario", "crates/headroom-core"]
 exclude = ["contracts/fixtures"]
 
 [workspace.package]

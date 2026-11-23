@@ -1,0 +1,30 @@
+{
+  "hash": "f982268e2d4286fb627e92354b83a5103765cf3a3a9df571eb3e00f2ee282484",
+  "ledger": 5889972,
+  "limits": {
+    "contract_data_entry_size_bytes": 65536,
+    "contract_data_key_size_bytes": 250,
+    "contract_max_size_bytes": 131072,
+    "ledger_max_dependent_tx_clusters": 3,
+    "ledger_max_instructions": 580000000,
+    "ledger_max_tx_count": 2000,
+    "ledger_max_write_bytes": 297000,
+    "ledger_max_write_ledger_entries": 2000,
+    "max_entry_ttl": 3110400,
+    "min_persistent_ttl": 120960,
+    "tx_max_contract_events_size_bytes": 16384,
+    "tx_max_disk_read_bytes": 200000,
+    "tx_max_disk_read_entries": 200,
+    "tx_max_footprint_entries": 400,
+    "tx_max_instructions": 400000000,
+    "tx_max_size_bytes": 132096,
+    "tx_max_write_bytes": 132096,
+    "tx_max_write_ledger_entries": 200,
+    "tx_memory_limit": 41943040
+  },
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "protocol_version": 30,
+  "schema": 1,
+  "source": "stellar network settings --output json; stellar ledger latest --output json"
+}
