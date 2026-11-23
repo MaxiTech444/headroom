@@ -121,7 +121,7 @@ scenario.toml  (contract + actors + workload + ladder + pinned limits)
 
 Two properties make the result trustworthy rather than anecdotal:
 
-- **Determinism.** Same scenario, same contract bytes, same limit snapshot ⇒ byte-identical certificate. No timing, no concurrency, no network.
+- **Determinism.** Same scenario, same contract bytes, same limit snapshot ⇒ byte-identical measurements and the same `measurement_hash` on any machine. No timing, no concurrency, no network. The machine's environment is recorded alongside, outside that hash.
 - **Attribution.** A failure is never reported as "transaction failed". It is reported as *which* limit, *which* operation, *which* key, and *how far* past the line.
 
 ---

@@ -130,7 +130,7 @@ next. Deliberately not a loop with a fixed step:
 4. **Stop early** when configured, and say so in the certificate. "No cliff found
    below 100,000" is a valid, publishable result.
 
-Each rung records: N, per-step measurements, outcome, error class, elapsed host time,
+Each rung records: N, per-step measurements, outcome, error class,
 and the utilisation table. The controller is the only stateful component, and its
 entire state is serialisable — which is what allows a run to be resumed and what
 makes the certificate a complete description of what happened.
@@ -171,13 +171,24 @@ such — attaching it to a capacity number would be dishonest.
 | `rungs[]` | every N, every measurement, every outcome |
 | `result.n_star`, `interval`, `binding_limit`, `runner_up` | the answer |
 | `model` | marginal cost fit and its residuals |
+| `measurement_hash` | over the measured part only (see 5.2) |
 | `hash` | over the canonical form, with the parent hashes included |
 
 ### 5.2 Hash chain
 
 ```text
+measurement_hash = H( canonical(scenario, contract, network, limits,
+                                rungs, result, model) )
 certificate.hash = H( canonical(certificate without hash) )
 ```
+
+The two hashes answer different questions. `measurement_hash` excludes
+`tool_version`, `environment` and anything else that describes *where* a run
+happened, so two machines that measure the same thing produce the same
+`measurement_hash` — that is the value the determinism contract (§6) promises to
+reproduce. `certificate.hash` covers everything, so editing the recorded environment
+is still detected. Wall-clock timings are never recorded inside a certificate;
+the performance budget (§7) is checked by benchmarks, not by certificates.
 
 The canonical form is sorted-key JSON with fixed number formatting. `verify`
 recomputes it and compares. A certificate whose numbers were edited by hand fails
@@ -195,8 +206,8 @@ The chain also links:
 independently:
 
 1. **Integrity** — recompute the hash chain.
-2. **Reproduction** — re-run the boundary rung and its neighbours, compare measured
-   values exactly (integers, no tolerance: the host is deterministic).
+2. **Reproduction** — re-run the boundary rung and its neighbours, recompute
+   `measurement_hash`, and compare measured values exactly (integers, no tolerance: the host is deterministic).
 3. **Drift** — report whether the pinned snapshot still matches current network
    settings, and whether the WASM hash still matches the artifact.
 
