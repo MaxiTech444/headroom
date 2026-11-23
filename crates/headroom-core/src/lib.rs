@@ -1,6 +1,10 @@
-//! Deterministic Soroban host runner, metering and attribution for Headroom.
+//! Deterministic Soroban host runner, metering, attribution and certificates for Headroom.
 
+pub mod certificate;
+pub mod index;
 pub mod metrics;
+pub mod report;
 pub mod runner;
 
-pub use runner::{RunError, Runner, RungReport};
+pub use certificate::{Certificate, RunInputs};
+pub use runner::{RunError, RungReport, Runner};

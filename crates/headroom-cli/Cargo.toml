@@ -1,0 +1,18 @@
+[package]
+name = "headroom-cli"
+description = "Command-line interface for Headroom capacity testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "headroom"
+path = "src/main.rs"
+
+[dependencies]
+headroom-scenario.workspace = true
+headroom-core.workspace = true
+clap.workspace = true
+serde_json.workspace = true
