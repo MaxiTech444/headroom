@@ -125,8 +125,14 @@ next. Deliberately not a loop with a fixed step:
    failing rung or `max`.
 2. **Refine.** Binary search between the last passing rung and the first failing rung
    until `resolution` (absolute N) or `max_steps` is reached.
-3. **Confirm.** Re-run the boundary rung once, from scratch, to prove the result is
-   not an artefact of ordering.
+3. **Confirm.** Bisection assumes that once a rung fails, every larger rung fails
+   too. Designs that shard or page their state can break that: a bucket fills and
+   fails, then a larger N spills into a new bucket and passes. Confirm runs a few
+   rungs above the first failure (at the probe's growth factor, up to `max`). If any
+   of them passes, the certificate marks the result `non_monotonic`, lists the
+   passing rungs, and reports `N*` as the lowest boundary found rather than a ceiling.
+   Re-running the boundary rung itself proves nothing on a deterministic host and is
+   not done.
 4. **Stop early** when configured, and say so in the certificate. "No cliff found
    below 100,000" is a valid, publishable result.
 

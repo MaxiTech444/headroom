@@ -205,7 +205,7 @@ reviewer who has never seen the tool.
 | `max` | integer | from `population.max_units` | last N attempted |
 | `resolution` | integer | 1 | stop refining when the interval is this small |
 | `max_steps` | integer | 40 | hard cap on rungs, so a pathological scenario terminates |
-| `confirm` | boolean | true | re-run the boundary rung once from scratch |
+| `confirm` | boolean | true | probe rungs above the first failure and flag a `non_monotonic` result if any pass |
 | `stop_after_failures` | integer | 1 | consecutive failing rungs before refinement begins |
 
 The resulting certificate always states the interval, even when `resolution = 1`,

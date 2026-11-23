@@ -57,8 +57,9 @@ any feature work.
 `N* = 1,3xx`, binding limit `contract_data_entry_size_bytes`, and `headroom verify`
 passes on a different machine. The report's first line is the reproduction command.
 
-**Risk to watch:** off-by-one at the boundary. The confirm step exists for this;
-without it, "N\*" is whatever the last loop iteration happened to be.
+**Risk to watch:** off-by-one at the boundary, and designs whose failures are not
+monotonic in N. Bisection assumes monotonicity; the confirm step checks it instead
+of assuming it.
 
 ---
 

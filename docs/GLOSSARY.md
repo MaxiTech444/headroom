@@ -23,8 +23,8 @@ designs, each with a reproduction command.
 **Cliff** — the transition point where an operation goes from succeeding to failing
 because a limit was crossed. Distinct from a *cost increase*, which is continuous.
 
-**Confirm step** — the re-run of the boundary rung from scratch, to prove `N*` is not
-an artefact of iteration order or accumulating state.
+**Confirm step** — probing rungs above the first failure to check that failure is
+monotonic in N; if a larger rung passes, the result is flagged `non_monotonic`.
 
 **Contention** — a throughput ceiling caused by multiple transactions writing the same
 ledger entry, which serialises them. Not a resource limit; reported as a warning.
