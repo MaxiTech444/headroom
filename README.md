@@ -88,7 +88,7 @@ These are the cliffs that pass tests and audits because nobody ever ran the cont
 | 3 | **Footprint cap** | 400 footprint entries (the 200-entry / 200,000 B disk-read caps only count classic and restored entries) | A "load all positions and compute" query | Rejected before execution; the caller cannot even estimate |
 | 4 | **Event + return budget** | 16,384 B per transaction | Anything emitting one event per item in a loop | Fails at a batch size far below every other limit — the least intuitive wall |
 | 5 | **Write-byte cap** | 132,096 B per tx; 297,000 B per ledger | Wide structs written in bulk | A transaction that passes the entry-count check and fails on size |
-| 6 | **Hot-entry contention** | 1 write-set per entry per ledger | A global counter, a single config entry, one pool state | Every transaction passes; throughput collapses to one per ledger |
+| 6 | **Hot-entry contention** | transactions writing one entry share a cluster and apply sequentially | A global counter, a single config entry, one pool state | Every transaction passes; throughput is capped by what one cluster can execute per ledger |
 
 Failure mode 6 is the one no profiler can see, because each individual transaction is fine. It is a **property of the population**, which is exactly the axis Headroom measures.
 

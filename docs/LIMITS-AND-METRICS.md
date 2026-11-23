@@ -54,12 +54,12 @@ live entries as `memory_read_entries`.)
 | `ledger_max_write_bytes` | 297,000 | written bytes across the ledger |
 | `ledger_max_tx_count` | 2,000 | Soroban transactions per ledger |
 | `ledger_max_tx_bytes` | 864,000 | total Soroban transaction bytes |
-| `ledger_max_dependent_tx_clusters` | 3 | clusters that must execute in order |
+| `ledger_max_dependent_tx_clusters` | 3 | independent clusters a stage may apply in parallel; transactions with conflicting footprints share one cluster |
 
 These do not fail a single transaction; they shape **throughput**. They matter to
 Headroom for exactly one output: the contention analysis (see §6), where a
-population of writes against one entry serialises against `ledger_max_tx_count`
-rather than against any per-transaction budget.
+population of writes against one entry is forced into a single cluster and applied
+sequentially, rather than failing against any per-transaction budget.
 
 ## 3. Entry-level limits
 
@@ -141,14 +141,20 @@ Contention is not a metered resource, so it is derived:
 
 1. From the workload, collect the write set of each operation.
 2. Group operations by the entries they write.
-3. For a hot entry shared by many operations, the population's throughput ceiling is
-   `ledger_max_tx_count` divided by the number of operations that must serialise on
-   that entry — in practice, one write per ledger, ~5 s.
-4. Report the ratio between the naive estimate (all transactions pass, so all
-   proceed) and the contended estimate.
+3. Transactions that write the same entry have conflicting footprints, so under
+   parallel apply (CAP-0063) they are placed in one cluster and applied one after
+   another. A hot entry's throughput is bounded by how much one cluster can execute
+   sequentially within a ledger — not by `ledger_max_tx_count`, and not by one
+   write per ledger.
+4. Report the hot entries and the share of the workload that serialises on each.
 
-The output is a warning class, not a failure: `contention: single hot entry,
-projected 1 write/ledger`. It never fails a run, because no transaction fails. It
+**Open question before implementation:** the exact per-ledger bound for a single
+cluster must be derived from CAP-0063 and the snapshot's ledger settings. Until that
+derivation is written down and sourced, the analysis reports which entries
+serialise, not a throughput number.
+
+The output is a warning class, not a failure: `contention: single hot entry, all
+writers serialise in one cluster`. It never fails a run, because no transaction fails. It
 is the single most under-reported property in Soroban design, which is why it is on
 the report at all.
 

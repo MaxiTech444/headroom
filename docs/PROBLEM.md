@@ -95,8 +95,8 @@ Every per-transaction measurement can pass while the system's throughput collaps
 If every transaction writes the same ledger entry — a global counter, a protocol
 config, a single pool's reserves — those transactions cannot be parallelised. The
 ledger can include 2,000 Soroban transactions, but if they all touch one entry,
-they execute sequentially. Throughput becomes one per ledger: roughly one every
-five seconds, regardless of how many users are waiting.
+they land in a single cluster and execute sequentially. Throughput is capped by what
+one cluster can execute per ledger, regardless of how many users are waiting.
 
 There is no failing transaction to profile. There is no error message. There is
 just a queue. And the only way to see it is to model the **population's write

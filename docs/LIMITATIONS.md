@@ -46,8 +46,8 @@ it exists, the claim is "protocol-model capacity", not "network capacity".
 
 Contention is derived from write-set overlap, not measured. The real world has
 account-sequence ordering, fee bidding, and validator scheduling. Headroom's
-contention output is a **warning class** with a stated assumption (one serialised
-write per ledger), not a throughput prediction.
+contention output is a **warning class** with a stated assumption (writers of one
+entry serialise in a single cluster), not a throughput prediction.
 
 Anyone who quotes the contention number as TPS is misusing the tool.
 
