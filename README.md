@@ -221,15 +221,19 @@ Details: [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
 A tool that only runs on the author's laptop is a demo. Headroom ships a second artifact: a public index of **real contracts measured at scale**, each with a committed certificate and a one-line reproduction command.
 
-The first five entries are chosen to cover all six failure modes, not to flatter the tool:
+The first five entries match the v0.1 fixtures in the roadmap. They pair a known
+cliff with its fix and include a deliberate negative result, rather than flattering
+the tool:
 
-| Contract | Design under test | Expected binding limit |
+| Entry | Design under test | Expected binding limit |
 |---|---|---|
-| `escrow` | one escrow per key, three-party flow | write entries (batch release only) |
-| `registry` | all IDs in one instance `Vec` | instance entry size |
-| `token` | balance per holder, transfer | footprint on batch transfer |
-| `nft-collection` | token per owner, enumeration | footprint entries on enumeration |
-| `orderbook` | sorted book in persistent entries | hot-entry contention |
+| `registry-instance` | all IDs in one instance `Vec` | entry size (65,536 B) |
+| `registry-persistent` | one entry per registrant | write entries, or none |
+| `escrow-open` | one entry per open escrow | entry size, or none |
+| `token-holders` | balance per holder, transfer | none (flat cost) |
+| `payout-batch` | loop of transfers in one transaction | write entries (200) |
+
+NFT enumeration and orderbook designs follow in v0.2, with their adapters.
 
 Some entries will report "no cliff found below N = 100,000". Those are as valuable as the cliffs, and they are published with the same rigour.
 
