@@ -85,7 +85,7 @@ These are the cliffs that pass tests and audits because nobody ever ran the cont
 |---|---|---|---|---|
 | 1 | **Instance entry overflow** | 65,536 B per contract-data entry | A registry, factory or index that pushes IDs into one instance `Vec` | `storage write` fails; the contract can no longer be written to at all |
 | 2 | **Write-entry cap** | 200 distinct entries written per transaction | A batch payout, airdrop or settlement loop | `ExceededLimit` on writes while CPU sits under 20% |
-| 3 | **Footprint / disk-read cap** | 400 footprint entries; 200 read entries / 200,000 B | A "load all positions and compute" query | Rejected before execution; the caller cannot even estimate |
+| 3 | **Footprint cap** | 400 footprint entries (the 200-entry / 200,000 B disk-read caps only count classic and restored entries) | A "load all positions and compute" query | Rejected before execution; the caller cannot even estimate |
 | 4 | **Event + return budget** | 16,384 B per transaction | Anything emitting one event per item in a loop | Fails at a batch size far below every other limit — the least intuitive wall |
 | 5 | **Write-byte cap** | 132,096 B per tx; 297,000 B per ledger | Wide structs written in bulk | A transaction that passes the entry-count check and fails on size |
 | 6 | **Hot-entry contention** | 1 write-set per entry per ledger | A global counter, a single config entry, one pool state | Every transaction passes; throughput collapses to one per ledger |
@@ -228,7 +228,7 @@ The first five entries are chosen to cover all six failure modes, not to flatter
 | `escrow` | one escrow per key, three-party flow | write entries (batch release only) |
 | `registry` | all IDs in one instance `Vec` | instance entry size |
 | `token` | balance per holder, transfer | footprint on batch transfer |
-| `nft-collection` | token per owner, enumeration | read bytes on enumeration |
+| `nft-collection` | token per owner, enumeration | footprint entries on enumeration |
 | `orderbook` | sorted book in persistent entries | hot-entry contention |
 
 Some entries will report "no cliff found below N = 100,000". Those are as valuable as the cliffs, and they are published with the same rigour.

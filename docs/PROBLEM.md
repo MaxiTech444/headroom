@@ -18,7 +18,7 @@ fixed set of per-transaction limits. Every limit is expressed as a property of
 | CPU instructions | 400,000,000 |
 | Memory | 40 MiB |
 | Footprint entries (read + write) | 400 |
-| Disk-read entries / bytes | 200 / 200,000 |
+| Disk-read entries / bytes (classic and restored entries) | 200 / 200,000 |
 | Written entries / bytes | 200 / 132,096 |
 | Transaction size | 132,096 B |
 | Events + return value | 16,384 B |
@@ -65,7 +65,7 @@ the natural answer to "one transaction per recipient is expensive". It works unt
 the batch hits one of:
 
 - **200 written entries** per transaction
-- **200 disk-read entries** and **200,000 read bytes**
+- **200 disk-read entries** and **200,000 read bytes** (classic and restored entries only; live contract state is read from memory)
 - **132,096 written bytes**
 - **400 total footprint entries**
 

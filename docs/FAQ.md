@@ -63,7 +63,7 @@ Across the designs in this project's fixture set, the expected order is:
 2. **write entries** — any batch that touches more than 100 distinct entries
 3. **events + return bytes** — any loop emitting one event per item
 4. **write bytes** — wide values written in bulk
-5. **disk-read entries/bytes** — enumeration-style queries
+5. **footprint entries** — enumeration-style queries (live contract state is read from memory, so the disk-read caps rarely bind)
 6. **CPU** — rarely, and almost never for storage-bound workloads
 
 CPU is last. That inversion — the one resource everyone measures is the one that

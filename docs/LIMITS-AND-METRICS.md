@@ -24,17 +24,26 @@ against a mismatched one.
 | `tx_max_instructions` | 400,000,000 | CPU instructions | total compute of the whole invocation tree |
 | `tx_max_memory_bytes` | 40,971,520 (40 MiB) | bytes | host + guest memory during execution |
 | `tx_max_footprint_entries` | 400 | entries | distinct ledger entries read or written in one transaction |
-| `tx_max_disk_read_entries` | 200 | entries | entries actually fetched from disk |
+| `tx_max_disk_read_entries` | 200 | entries | entries fetched from disk: classic entries (accounts, trustlines) and archived Soroban entries being restored |
 | `tx_max_disk_read_bytes` | 200,000 | bytes | serialized size of those entries |
 | `tx_max_write_entries` | 200 | entries | distinct entries written |
 | `tx_max_write_bytes` | 132,096 | bytes | serialized size written |
 | `tx_max_size_bytes` | 132,096 | bytes | full envelope including the declared footprint |
 | `tx_max_events_return_bytes` | 16,384 | bytes | contract/system events plus the top-level return value |
 
-Note the overlap deliberately: **footprint 400** is the outermost bound, **read 200
-and write 200** are the practical ones, and **write bytes 132,096** can bind before
-write entries if the values are large. A batch operation must satisfy all four at
-once, which is why its ceiling is the minimum of four different curves.
+Note the overlap deliberately: **footprint 400** is the outermost bound, **write 200**
+is the practical one for writes, and **write bytes 132,096** can bind before write
+entries if the values are large. A batch operation must satisfy all of them at once,
+which is why its ceiling is the minimum of several curves.
+
+**Live Soroban state is read from memory, not disk.** Since Protocol 23, live
+contract data and code are held in memory: reading them counts toward the footprint
+but not toward `tx_max_disk_read_entries` or `tx_max_disk_read_bytes`. Those caps only
+bind on classic entries and on archived entries being restored. A query that reads
+many live contract entries therefore hits **footprint 400**, not disk-read 200.
+(Source: `InvocationResources` in `soroban-env-host` 28.0.1, `host/invocation_metering.rs`,
+which documents `disk_read_entries` as "most of the time … 0 or almost 0" and counts
+live entries as `memory_read_entries`.)
 
 ## 2. Per-ledger limits
 
@@ -96,8 +105,8 @@ value that could not be observed is `null` with a reason, never zero.
 | 1 | `cpu_instructions` | instructions | host metering during execution |
 | 2 | `memory_bytes` | bytes | host metering during execution |
 | 3 | `footprint_entries` | entries | declared footprint after execution |
-| 4 | `disk_read_entries` | entries | entries fetched |
-| 5 | `disk_read_bytes` | bytes | serialized size read |
+| 4 | `disk_read_entries` | entries | classic and restored entries fetched from disk (live Soroban reads are in memory) |
+| 5 | `disk_read_bytes` | bytes | serialized size of those disk reads |
 | 6 | `write_entries` | entries | entries written |
 | 7 | `write_bytes` | bytes | serialized size written |
 | 8 | `event_count` | events | emitted events |
@@ -193,7 +202,7 @@ be shown to be right or wrong:
 | Batch of N transfers | write entries (200) | 2 entries per transfer |
 | Batch of N small writes with wide values | write bytes (132,096) | size before count |
 | Loop emitting one event per item | events + return (16,384 B) | ~200–500 B per event |
-| "Read all and aggregate" query | disk-read entries (200) / read bytes | no iteration primitive exists |
+| "Read all and aggregate" query | footprint entries (400) | no iteration primitive exists; live reads are in memory, so disk-read caps do not bind |
 | Token balance per holder, one transfer | nothing at any realistic N | footprint is constant |
 | Global counter written by every call | contention, not a limit | serialised writes |
 
