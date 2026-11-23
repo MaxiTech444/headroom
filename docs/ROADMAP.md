@@ -148,7 +148,7 @@ Honest kill criteria, because a project without them drifts:
 
 | Area | Rough share of v0.1 effort |
 |---|---|
-| runner + meter (host, snapshots, cost settings) | 35% |
+| runner + meter (host, snapshots, cost settings; metering itself comes from the host) | 35% |
 | scenario schema + population generation | 20% |
 | ladder + attribution | 15% |
 | certificate + verify | 10% |

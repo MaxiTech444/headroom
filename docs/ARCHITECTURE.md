@@ -96,12 +96,27 @@ cost model is worse than no number.
 
 ### 4.2 Meter
 
-Wraps each measured invocation and reads the host's own accounting:
+Wraps each measured invocation and reads the host's own accounting. Most of this
+already exists in `soroban-env-host` (checked against 28.0.1,
+`host/invocation_metering.rs`), and the meter is built on it rather than
+re-implemented:
 
-- CPU and memory from the host's metering before and after.
-- Footprint, reads, writes, events and return bytes from the recorded invocation
-  result.
-- Entry sizes by serializing each touched entry's key and value independently.
+- `Host::enable_invocation_metering` records, per invocation, an
+  `InvocationResources`: instructions, memory, disk and in-memory read entries,
+  write entries, disk-read and write bytes, contract event bytes, and rent
+  ledger-bytes and bumps. `get_last_invocation_resources` returns the totals and
+  `get_detailed_last_invocation_resources` the per-sub-call tree, which is what
+  attribution to a specific call needs.
+- `Host::set_invocation_resource_limits` (behind the host's `testutils` feature)
+  takes an `InvocationResourceLimits` and checks those resources plus contract-data
+  key size, contract-data entry size and contract-code entry size. The limit snapshot
+  is mapped onto this struct, so the host reports which limits a call exceeded.
+
+Headroom adds what the host does not provide:
+
+- Per-key entry sizes for attribution, by serializing each touched entry's key and
+  value independently.
+- Return-value bytes, which share `tx_max_events_return_bytes` with event bytes.
 - Pre/post ledger diff, which is the ground truth for "what did this call actually
   write", as opposed to what it declared.
 
