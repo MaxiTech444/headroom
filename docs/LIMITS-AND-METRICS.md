@@ -5,13 +5,14 @@
 > project's factual foundation: if a number here is wrong, every certificate is
 > wrong.
 
-**Snapshot:** Stellar Protocol 29, including SLP-0007, live on Mainnet
-2026-10-22. Checked 2026-11-23 against Stellar's developer documentation
-(*Storage strategies in production contracts* appendix) and the network settings
-reference.
+**Snapshot:** Stellar mainnet, protocol 30, read at ledger 65,637,489 on
+2026-11-23 with `headroom limits` (which runs `stellar network settings` and
+`stellar ledger latest`). The values below are copied from
+[`limits/mainnet-p30.json`](../limits/mainnet-p30.json); the names are the network's
+own setting names, so every value traces to the setting it came from.
 
-**Limits are network settings, not constants.** Validators vote on them; SLP-0007
-changed several on 2026-10-22. Any number below may be stale. That is why Headroom
+**Limits are network settings, not constants.** Validators vote on them. Any number
+below may be stale. That is why Headroom
 never hardcodes them: it consumes a **pinned, hashed snapshot** and refuses to run
 against a mismatched one.
 
@@ -22,14 +23,14 @@ against a mismatched one.
 | Limit | Value | Unit | What it actually constrains |
 |---|---:|---|---|
 | `tx_max_instructions` | 400,000,000 | CPU instructions | total compute of the whole invocation tree |
-| `tx_max_memory_bytes` | 40,971,520 (40 MiB) | bytes | host + guest memory during execution |
+| `tx_memory_limit` | 41,943,040 (40 MiB) | bytes | host + guest memory during execution |
 | `tx_max_footprint_entries` | 400 | entries | distinct ledger entries read or written in one transaction |
 | `tx_max_disk_read_entries` | 200 | entries | entries fetched from disk: classic entries (accounts, trustlines) and archived Soroban entries being restored |
 | `tx_max_disk_read_bytes` | 200,000 | bytes | serialized size of those entries |
-| `tx_max_write_entries` | 200 | entries | distinct entries written |
+| `tx_max_write_ledger_entries` | 200 | entries | distinct entries written |
 | `tx_max_write_bytes` | 132,096 | bytes | serialized size written |
 | `tx_max_size_bytes` | 132,096 | bytes | full envelope including the declared footprint |
-| `tx_max_events_return_bytes` | 16,384 | bytes | contract/system events plus the top-level return value |
+| `tx_max_contract_events_size_bytes` | 16,384 | bytes | contract/system events plus the top-level return value |
 
 Note the overlap deliberately: **footprint 400** is the outermost bound, **write 200**
 is the practical one for writes, and **write bytes 132,096** can bind before write
@@ -50,10 +51,10 @@ live entries as `memory_read_entries`.)
 | Limit | Value | What it constrains |
 |---|---:|---|
 | `ledger_max_disk_read_entries` | 2,000 | read entries across all Soroban transactions in a ledger |
-| `ledger_max_disk_write_entries` | 2,000 | written entries across the ledger |
+| `ledger_max_write_ledger_entries` | 2,000 | written entries across the ledger |
 | `ledger_max_write_bytes` | 297,000 | written bytes across the ledger |
 | `ledger_max_tx_count` | 2,000 | Soroban transactions per ledger |
-| `ledger_max_tx_bytes` | 864,000 | total Soroban transaction bytes |
+| `ledger_max_txs_size_bytes` | 864,000 | total Soroban transaction bytes |
 | `ledger_max_dependent_tx_clusters` | 3 | independent clusters a stage may apply in parallel; transactions with conflicting footprints share one cluster |
 
 These do not fail a single transaction; they shape **throughput**. They matter to
@@ -67,7 +68,7 @@ sequentially, rather than failing against any per-transaction budget.
 |---|---:|---|
 | `contract_data_entry_size_bytes` | 65,536 | a single contract-data entry cannot exceed this; the whole instance storage is one such entry |
 | `contract_data_key_size_bytes` | 250 | the serialized key, including fixed fields |
-| `max_contract_size_bytes` | 65,536 | deployed WASM size (not measured by Headroom; listed for completeness) |
+| `contract_max_size_bytes` | 131,072 | deployed WASM size (not measured by Headroom; listed for completeness) |
 
 The instance-storage cliff is arithmetic:
 
@@ -95,28 +96,39 @@ TTL is not a capacity cliff in the same sense — it is a *cost and operations* 
 Headroom models it because "your design supports 200,000 users" is only true if you
 can also pay to keep 200,000 entries alive. The rent model is in §7.
 
-## 5. The eleven measured resources
+## 5. The twelve recorded metrics
 
-Headroom records these for every measured operation. A zero is a measurement; a
-value that could not be observed is `null` with a reason, never zero.
+Headroom records these for every measured call (`crates/headroom-core/src/metrics.rs`).
+A zero is a measurement; a value that could not be observed is `null` with a reason,
+never zero.
 
-| # | Key | Unit | Source of truth |
+| # | Key | Checked against | Source of truth |
 |---:|---|---|---|
-| 1 | `cpu_instructions` | instructions | host metering during execution |
-| 2 | `memory_bytes` | bytes | host metering during execution |
-| 3 | `footprint_entries` | entries | declared footprint after execution |
-| 4 | `disk_read_entries` | entries | classic and restored entries fetched from disk (live Soroban reads are in memory) |
-| 5 | `disk_read_bytes` | bytes | serialized size of those disk reads |
-| 6 | `write_entries` | entries | entries written |
-| 7 | `write_bytes` | bytes | serialized size written |
-| 8 | `event_count` | events | emitted events |
-| 9 | `event_return_bytes` | bytes | encoded events + top-level return |
-| 10 | `tx_size_bytes` | bytes | encoded envelope with footprint |
-| 11 | `entry_bytes` | map | per-key serialized size, for attribution |
+| 1 | `cpu_instructions` | `tx_max_instructions` | host metering (`InvocationResources.instructions`) |
+| 2 | `memory_bytes` | `tx_memory_limit` | host metering (`mem_bytes`) |
+| 3 | `footprint_entries` | `tx_max_footprint_entries` | disk reads + in-memory reads: every footprint entry once |
+| 4 | `disk_read_entries` | `tx_max_disk_read_entries` | classic and restored entries (live Soroban reads are in memory) |
+| 5 | `disk_read_bytes` | `tx_max_disk_read_bytes` | serialized size of those disk reads |
+| 6 | `write_entries` | `tx_max_write_ledger_entries` | read-write entries |
+| 7 | `write_bytes` | `tx_max_write_bytes` | serialized size of the entries written |
+| 8 | `event_count` | — (context only) | contract events emitted |
+| 9 | `event_return_bytes` | `tx_max_contract_events_size_bytes` | encoded events (host) **plus** the encoded return value (Headroom adds it; the host meters events only) |
+| 10 | `tx_size_bytes` | `tx_max_size_bytes` | **not observed**: the envelope is not built offline |
+| 11 | `entry_bytes` | `contract_data_entry_size_bytes` | largest contract-data `LedgerEntry` the call wrote, from a ledger diff |
+| 12 | `key_bytes` | `contract_data_key_size_bytes` | largest contract-data `LedgerKey` the call wrote |
 
-Resources 1–2 come from the same native measurement path WeighIn uses: an
-in-process host run with captured network cost settings, so the numbers are the
-protocol's own cost model rather than an estimate.
+Two definitions are deliberately not the host's:
+
+- **Footprint.** The host's own limit check counts read-write entries twice (once as a
+  read, once as a write). The network's footprint is read-only plus read-write entries,
+  so Headroom counts each entry once.
+- **Written entries.** Entry and key sizes come from comparing the ledger before and
+  after the call, which is the ground truth for what was written.
+
+Measured calls run on a host rebuilt from a ledger snapshot, so the host holds only the
+entries the call touches — as on the network. A long-lived test host keeps every entry
+it ever created and meters map operations by size, which would inflate CPU with the
+population (see `ARCHITECTURE.md` §4.1).
 
 ## 6. Attribution: from "it failed" to "this limit, on this key"
 
@@ -136,6 +148,9 @@ the problem?* It reports the exact key (encoded and decoded), its serialized siz
 its durability, and its contribution to the aggregate.
 
 ### Contention model
+
+> **Not implemented in v0.1.** Specified here; it needs the per-cluster bound
+> derived first (see the open question below).
 
 Contention is not a metered resource, so it is derived:
 
@@ -160,6 +175,9 @@ the report at all.
 
 ## 7. Rent model (per-unit cost at scale)
 
+> **Not implemented in v0.1.** The host already meters rent ledger-bytes per call;
+> turning that into the outputs below is planned for v0.2.
+
 Persistent and instance entries cost rent when created, when they grow, and when
 their TTL is extended. Headroom does not attempt to reproduce the fee formula from
 memory; it takes the state-size rent rate from the pinned snapshot and reports:
@@ -176,14 +194,14 @@ certificate. It is presented as a planning number, never as a quote.
 
 ## 8. Snapshot files
 
-A limit snapshot is a small JSON document committed under `limits/`:
+A limit snapshot is a small JSON document committed under `limits/`, written by
+`headroom limits --network <name> --out limits/<file>.json`:
 
-- network name and passphrase
-- protocol version
-- ledger sequence and timestamp the values were read at
-- every setting above, with its raw value
-- the source of each value (`stellar network settings --network mainnet`)
-- a content hash, computed over the canonical form
+- `network` and `network_passphrase`
+- `protocol_version` and the `ledger` sequence the values were read at
+- `limits`: the nineteen settings Headroom uses, under the network's own names
+- `source`: the commands that produced the values
+- `hash`: SHA-256 of the canonical JSON form without the `hash` field
 
 Rules:
 
@@ -191,10 +209,12 @@ Rules:
    exit with code 2 before any execution.
 2. **Snapshots are append-only.** A new protocol version adds a file; it never edits
    an old one, because old certificates reference old snapshots.
-3. **Certificates carry the hash, not the values.** This is what makes "measured
-   under Protocol 29 + SLP-0007" a verifiable claim rather than a caption.
-4. **Drift is visible.** `headroom verify` warns when the snapshot used differs from
-   the current network settings; `headroom limits --check` reports the diff.
+3. **Certificates carry the hash and the effective values.** The hash makes
+   "measured under mainnet protocol 30 at ledger 65,637,489" a verifiable claim; the
+   values make the certificate readable on its own.
+4. **Drift is visible.** `headroom verify --check-network` reports when current network
+   settings differ from the certificate's; `headroom limits --check <file>` reports the
+   diff for a snapshot.
 
 ## 9. Which limit binds, by design pattern
 

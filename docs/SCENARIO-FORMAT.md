@@ -2,78 +2,68 @@
 
 > The scenario file is the whole input to a capacity run: what contract, which
 > population, which operations, how far to climb, and under which limits. This
-> document specifies it completely, so that a scenario written against v1 keeps
-> meaning the same thing forever.
+> document specifies v1 as implemented in `crates/headroom-scenario/src/scenario.rs`.
 
-Status: **specified, not yet implemented.** The schema version is `1` and is
-declared in every file. A breaking change increments it; additive optional fields
-do not.
+The schema version is `1` and is declared in every file. A breaking change
+increments it; additive optional fields do not.
 
 ---
 
 ## 1. Format choice
 
-TOML. Reasons: comments survive review, it is the format the Stellar CLI already
-uses for configuration (`stellar.toml`), and hand-edited capacity scenarios are more
-common than machine-generated ones. JSON is accepted as an alternative input
-(`.json` extension) with identical semantics; the canonical form used for hashing is
-always JSON.
+TOML. Comments survive review, and hand-edited capacity scenarios are more common
+than machine-generated ones. JSON is accepted as an alternative input (`.json`
+extension) with identical semantics. The scenario hash in a certificate is computed
+over the parsed scenario's canonical JSON form, so comments and layout never change it.
 
 ---
 
 ## 2. Complete example
 
+[`scenarios/escrow-open-escrows.toml`](../scenarios/escrow-open-escrows.toml):
+
 ```toml
 schema = 1
 name = "escrow-open-escrows"
-summary = "Concurrent open escrows held by one contract instance"
+summary = "Open escrows held by one contract, one persistent entry each"
 
 [contract]
-adapter = "escrow"
-wasm    = "contracts/fixtures/escrow/target/wasm32v1-none/release/escrow.wasm"
-# `id` is required only for snapshot replay of a deployed contract
-# id    = "CC227UDF6WBLRTOKKVRIJN7BGSBK67ZGV6IDARJ2AMATGSQ7UZNBZHSB"
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/escrow.wasm"
 
 [population]
-unit      = "escrow"
-seed      = "escrow-v1"
+unit = "escrow"
+seed = "escrow-v1"
 max_units = 20000
 
 [actors]
-buyer   = { kind = "contract", per_unit = true }
-seller  = { kind = "account",  per_unit = true }
-arbiter = { kind = "account",  per_unit = false }
+buyer = { kind = "account", per_unit = true }
+seller = { kind = "account", per_unit = true }
+arbiter = { kind = "account" }
 
 [workload.setup]
-steps = [
-  { op = "create",  id = "open",   args = { escrow = "$unit.id", buyer = "$buyer", seller = "$seller", arbiter = "$arbiter", amount = 100 } },
-  { op = "deposit", id = "funded", args = { escrow = "$unit.id", from = "$buyer" } },
-]
+steps = [{ op = "create", args = [{ u64 = "$unit.id" }, { address = "$buyer" }, { address = "$seller" }, { address = "$arbiter" }, { i128 = 100 }] }]
 
 [workload.measure]
 steps = [
-  { op = "release", args = { escrow = "$unit.id", to = "$seller" } },
+  { op = "create", id = "open-one-more", args = [{ u64 = "$unit.id" }, { address = "$buyer" }, { address = "$seller" }, { address = "$arbiter" }, { i128 = 100 }] },
+  { op = "release", id = "release-it", args = [{ u64 = "$unit.id" }, { address = "$buyer" }] },
 ]
 
 [ladder]
-start      = 100
-growth     = 1.6
-max        = 20000
-resolution = 1
-max_steps  = 24
-confirm    = true
+start = 100
+growth = 2.0
+max = 20000
 
 [limits]
-snapshot = "limits/mainnet-p29-slp0007.json"
-
-[report]
-markdown    = "evidence/escrow-open-escrows.md"
-certificate = "evidence/escrow-open-escrows.cert.json"
+snapshot = "../limits/mainnet-p30.json"
 
 [fail_if]
-n_star_below = 1000
-binding_limit_in = ["contract_data_entry_size_bytes", "tx_write_entries"]
+n_star_below = 20000
 ```
+
+At rung N, setup creates escrows for units `0..N`, then the two measured steps open and
+release escrow N.
 
 ---
 
@@ -81,21 +71,20 @@ binding_limit_in = ["contract_data_entry_size_bytes", "tx_write_entries"]
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `schema` | integer | yes | must be `1`; any other value is rejected with an upgrade hint |
-| `name` | string | yes | kebab-case, unique within a repository; used in the certificate |
-| `summary` | string | no | one sentence shown in the report header and the index |
+| `schema` | integer | yes | must be `1` |
+| `name` | string | yes | kebab-case; names the certificate and the index entry |
+| `summary` | string | no | one sentence for the report header and the index |
 | `contract` | table | yes | what is measured |
 | `population` | table | yes | what grows |
-| `actors` | table | no | named actor sets referenced by steps |
+| `actors` | table | no | named addresses referenced by steps |
 | `workload` | table | yes | setup and measured steps |
 | `ladder` | table | yes | how N is searched |
 | `limits` | table | yes | which pinned snapshot applies |
-| `report` | table | no | where artifacts go; defaults are documented |
+| `report` | table | no | where artifacts go |
 | `fail_if` | table | no | CI policy; absent means report-only |
 
-Unknown keys **anywhere** are errors. This is not strictness for its own sake: a
-typo in `growth` that silently defaults produces a plausible-looking wrong answer,
-which is the worst possible failure for a measurement tool.
+Unknown keys **anywhere** are errors: a typo in `growth` that silently defaults would
+produce a plausible-looking wrong answer.
 
 ---
 
@@ -103,22 +92,14 @@ which is the worst possible failure for a measurement tool.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `adapter` | string | yes | workload family: `escrow`, `registry`, `token`, `nft`, `orderbook`, `vault`, or `raw` |
-| `wasm` | path | yes* | WASM artifact to deploy at each rung |
-| `id` | StrKey | no | existing contract, for snapshot replay instead of fresh deployment |
-| `snapshot` | path | no | ledger snapshot used to initialize the rung |
-| `entry_points` | table | no | overrides for adapter method names when a contract uses different names |
+| `adapter` | string | yes | must be `raw` in v0.1 |
+| `wasm` | path | yes | WASM deployed fresh at every rung, relative to the scenario file |
+| `constructor` | list of args | no | constructor arguments (`$n` and per-unit references are not available) |
 
-\* `wasm` or `id` — exactly one.
-
-The `raw` adapter exists so that a contract with no adapter can still be measured by
-declaring operations as `(method, args)` pairs. It is deliberately lower-level and
-has no generated population semantics beyond `$unit`.
-
-Adapters are **declarative**: an adapter maps generic intents (`create`, `fund`,
-`release`, `mint`, `list`) onto a contract's real methods and argument shapes. Only a
-workload that genuinely cannot be expressed declaratively justifies native code, and
-that code lives with the adapter's data, not in `headroom-core`.
+With the `raw` adapter, each step's `op` is a contract method name and `args` are its
+positional, typed arguments. Declarative adapters that map generic intents (`create`,
+`release`, `mint`) onto a contract's methods are deferred (see §12): the roadmap's
+"adapter creep" risk applied, and `raw` expresses all six v0.1 scenarios.
 
 ---
 
@@ -126,73 +107,78 @@ that code lives with the adapter's data, not in `headroom-core`.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `unit` | string | `"unit"` | the noun in reports ("1,318 escrows") |
+| `unit` | string | `"unit"` | the noun in reports ("1,486 registrants") |
 | `seed` | string | required | input to every derived identity; changing it changes the run |
 | `max_units` | integer | 100000 | hard ceiling; the ladder never exceeds it |
-| `preallocate` | boolean | `true` | build the full population before measuring; `false` measures during growth, which is a different question and must be declared |
-
-`preallocate = false` is included because "can I create the 10,000th item when 9,999
-exist" and "how expensive is creating items as the population grows" are different
-questions. The certificate states which was asked.
 
 ---
 
 ## 6. `[actors]`
 
-Actors are the identities a workload acts as.
-
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | `account` \| `contract` | Stellar account or deployed contract used as an address |
-| `per_unit` | boolean | `true` creates one actor per unit; `false` creates one shared actor |
-| `count` | integer | for `per_unit = false`, how many (default 1) |
+| `kind` | `account` \| `contract` | the kind of address |
+| `per_unit` | boolean (default `false`) | one address per unit, or one shared address |
 
-`per_unit = true` actors are derived from `(seed, role, index)`, so actor *i* is the
-same address in every run and at every rung. This is what makes entry keys stable and
-therefore comparable across rungs.
-
-Referencing an actor in a step uses `$<role>` (shared) or `$<role>[i]` (indexed,
-where `i` is the unit index). A reference to an undefined role, or an out-of-range
-index, is rejected at validation time, before any execution.
+Addresses are derived from SHA-256 over length-prefixed `(seed, role, index)` for
+per-unit actors and `(seed, role)` for shared ones
+(`crates/headroom-scenario/src/identity.rs`). Actor *i* is the same address in every run
+and at every rung, so entry keys — and therefore entry sizes — are stable across rungs.
+`scripts/testnet_proof.py` derives the same addresses to rebuild the registry state on
+testnet.
 
 ---
 
 ## 7. `[workload]`
 
-Two ordered lists of steps.
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `measured_unit` | `next` \| `last` | `next` | which unit the measured steps act on |
+| `setup.steps` | list of steps | empty | builds the population |
+| `measure.steps` | list of steps | required, non-empty | the measured calls |
 
-- **`setup`** runs once per rung, before any measurement, to build the population of
-  size N. Setup failures are classified `setup_failure` and never counted as a cliff.
-- **`measure`** runs after setup, in order, each measured independently.
+`measured_unit` decides what "rung N" means:
 
-A step has:
+- `next`: setup builds units `0..N`; measured steps act on unit `N` — "operate on a full
+  population of N", e.g. add a newcomer, transfer from a new holder.
+- `last`: setup builds units `0..N-1`; measured steps act on unit `N-1` — "the operation
+  that creates the N-th unit", which is what a registry's question means.
+
+Each setup step is invoked once per unit, or once per chunk of units when it sets
+`chunk`. Each measured step is invoked once, on a host rebuilt from the ledger so it
+holds only what the call touches.
+
+### Steps
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `op` | string | yes | adapter-defined intent (`create`, `deposit`, `release`, `mint`, `list`, `query`, `transfer`) |
-| `args` | table | no | intent parameters; values may be literals or references |
-| `id` | string | no | label used in reports; defaults to `op` plus an index |
-| `expect` | table | no | expected outcome: `success` (default) or a named error |
-| `batch` | integer | no | repeat the step N times inside one invocation, for batch-shaped workloads |
+| `op` | string | yes | contract method (≤ 32 chars of `[A-Za-z0-9_]`) |
+| `args` | list of args | no | positional, typed arguments |
+| `id` | string | no | label in reports; defaults to `op#index`; unique across the workload |
+| `chunk` | integer | no, setup only | invoke once per `chunk` units, with `$chunk.start` and `$chunk.len` |
 
-`batch` deserves emphasis. A batch is not "run 200 times"; it is **one transaction
-that performs N operations**, which is the shape that hits the write-entry and event
-caps. Declaring `batch = 200` with `per_unit` actors is how a payout loop is modelled
-faithfully.
+A batch — one transaction doing N things — is modelled as a contract method that takes
+`$n`, as in [`payout-batch-size`](../scenarios/payout-batch-size.toml).
 
-### References
+### Arguments
 
-| Form | Resolves to |
-|---|---|
-| `$unit.id` | deterministic ID of the current unit |
-| `$unit.index` | the current unit's index within the rung |
-| `$<role>` | a shared actor |
-| `$<role>[i]` | an indexed actor, `i` relative to the unit |
-| `literal:...` | forced literal, avoiding ambiguity with a role named like a value |
+An argument is a one-key table naming its type: `{ u32 = ... }`, `{ u64 = ... }`,
+`{ i128 = ... }`, `{ bool = ... }`, `{ symbol = ... }`, `{ string = ... }`,
+`{ address = ... }`. The value is a literal or a reference:
 
-There is no expression language. If a workload needs arithmetic, it needs an adapter
-field, not a calculator in a config file. This keeps scenarios auditable by a
-reviewer who has never seen the tool.
+| Form | Resolves to | Available in |
+|---|---|---|
+| `$n` | the rung's population size | setup and measured steps |
+| `$unit.index` | the current unit's index | per-unit setup steps, measured steps |
+| `$unit.id` | a 64-bit id derived from the seed and index (use `u64` or `i128`) | per-unit setup steps, measured steps |
+| `$chunk.start`, `$chunk.len` | the current chunk | chunked setup steps |
+| `$<role>` | an actor's address: per-unit actors resolve to the current unit's | wherever a unit exists (shared actors everywhere) |
+| `literal:...` | the text after the prefix | anywhere |
+| a number or plain text | itself | anywhere |
+
+References are checked at validation time: an undefined actor, a reference used where
+it has no value, an actor used as a non-address, or a literal that does not fit its type
+(`u32 = -1`) is rejected before anything runs. There is no expression language.
 
 ---
 
@@ -200,21 +186,15 @@ reviewer who has never seen the tool.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `start` | integer | 10 | first N |
+| `start` | integer | 10 | first N (≥ 1) |
 | `growth` | float | 1.6 | multiplier per probe rung; must be > 1.0 |
-| `max` | integer | from `population.max_units` | last N attempted |
-| `resolution` | integer | 1 | stop refining when the interval is this small |
-| `max_steps` | integer | 40 | hard cap on rungs, so a pathological scenario terminates |
-| `confirm` | boolean | true | probe rungs above the first failure and flag a `non_monotonic` result if any pass |
-| `stop_after_failures` | integer | 1 | consecutive failing rungs before refinement begins |
+| `max` | integer | `population.max_units` | last N attempted |
+| `resolution` | integer | 1 | stop bisecting when the interval is this small |
+| `max_steps` | integer | 40 | hard cap on rungs, confirm rungs included |
+| `confirm` | boolean | true | probe rungs above the first failure; flag `non_monotonic` if one passes |
 
-The resulting certificate always states the interval, even when `resolution = 1`,
-because a boundary discovered by bisection is only known to be within the last
-untested gap.
-
-If `start` already fails, the run reports `N* = 0` and names the binding limit at the
-smallest population tested. That is a legitimate and useful result — a contract that
-cannot hold ten items has no capacity to discuss.
+The certificate always states how the search ended: `boundary`, `no_cliff_below_max`,
+`fails_at_start` (N\* = 0) or `step_limit` (the interval is wider than `resolution`).
 
 ---
 
@@ -222,13 +202,11 @@ cannot hold ten items has no capacity to discuss.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `snapshot` | path | pinned network-settings JSON under `limits/` |
-| `overrides` | table | explicit per-limit overrides, for experiments against hypothetical settings |
+| `snapshot` | path | pinned snapshot under `limits/`, relative to the scenario file |
+| `overrides` | table of `name = value` | hypothetical limits, by setting name |
 
-Overrides exist because protocol changes should be testable *before* they ship: an
-interval SLP can be modelled by overriding a value, and the resulting certificate is
-labelled `hypothetical` in its header. A certificate with overrides is never
-published in the Capacity Index.
+A run with overrides is marked `hypothetical`, labelled as such in its report, and
+refused by `headroom index`. An unknown override name is an error.
 
 ---
 
@@ -236,14 +214,13 @@ published in the Capacity Index.
 
 | Field | Default | Meaning |
 |---|---|---|
-| `markdown` | `evidence/<name>.md` | human report |
-| `certificate` | `evidence/<name>.cert.json` | machine artifact |
-| `html` | none | optional single-file HTML with charts |
-| `title` | from `summary` | report heading |
+| `certificate` | `<--out>/<name>.cert.json` | certificate path, relative to the scenario file |
+| `markdown` | `<--out>/<name>.md` | report path, relative to the scenario file |
+| `title` | `summary`, else `name` | report heading |
 
-Paths are relative to the scenario file. A report is written atomically (temp file,
-then rename) so an interrupted run never leaves a half-written certificate that
-looks valid.
+`--out` defaults to `evidence/` in the working directory. Artifacts are written to a
+temporary file and renamed, so an interrupted run never leaves a half-written
+certificate. HTML is rendered on demand with `headroom report --format html`.
 
 ---
 
@@ -252,39 +229,46 @@ looks valid.
 | Field | Type | Meaning |
 |---|---|---|
 | `n_star_below` | integer | exit 1 when the measured N\* is lower |
-| `binding_limit_in` | list | exit 1 when the binding limit is not among these |
-| `headroom_at_below` | float | exit 1 when the utilisation at N\* exceeds this fraction |
+| `binding_limit_in` | list of limit names | exit 1 when the binding limit is not one of these |
 
-The third is the subtle one. "It works up to 1,200" is a different risk depending on
-whether 1,200 sits at 99% of a limit or 40%. A team that wants 2× growth room can
-require `headroom_at_below = 0.5`.
-
-Policy is evaluated after the run, from the certificate, and is itself recorded in
-the certificate. A CI failure therefore always names the rule that failed.
+Policy is evaluated from the result, recorded in the certificate (and covered by its
+measurement hash), and a failure names the rule that failed.
 
 ---
 
 ## 12. Validation rules
 
-Anything that could silently change the answer is an error:
-
 1. Unknown keys at any level.
-2. `growth <= 1.0`, `resolution < 1`, `max < start`, `max_steps < 2`.
-3. A reference to an undefined actor, role, or unit index.
-4. A step whose `op` is not implemented by the adapter.
-5. Both or neither of `wasm` and `id`.
-6. A limit snapshot with a hash that does not match its content.
-7. Two scenarios in one index with the same `name`.
-8. A `batch` value above `max_units`.
-9. `preallocate = false` combined with `batch` (batch implies a pre-built
-   population).
-10. A `measure` section with no steps.
+2. `schema` other than 1; `name` not kebab-case; `adapter` other than `raw`.
+3. `growth <= 1.0`, `start` or `resolution` of 0, `max_steps < 2`, `max < start`,
+   `max > population.max_units`.
+4. Empty `measure.steps`; a `chunk` on a measured step or of 0; a duplicate step `id`;
+   an `op` that is not a valid method name.
+5. A reserved or malformed actor role (`n`, `unit`, `chunk`).
+6. Every reference rule in §7, and every literal that does not fit its type.
+7. An unknown limit name in `fail_if.binding_limit_in` or `limits.overrides`.
+8. A limit snapshot whose content does not match its hash (exit 2 at run time).
 
-Each error names the file, the field path, the offending value, and the fix.
+Each error names the field path, the problem, and the fix.
 
 ---
 
-## 13. Versioning
+## 13. Deferred from the original specification
+
+| Field | Why it is not in v1 |
+|---|---|
+| declarative adapters (`escrow`, `token`, ...) | `raw` covers every v0.1 scenario; each adapter is one more thing to trust |
+| `contract.id` / `snapshot` (replay of deployed state) | planned for v0.2 as `headroom snapshot` |
+| `population.preallocate = false` | measuring cost during growth is a different question; not yet needed |
+| `actors.count`, `$<role>[i]` | per-unit actors already cover every scenario |
+| step `batch`, `expect` | a batch is a method taking `$n`; any non-success is a finding or an error, never "expected" |
+| `ladder.stop_after_failures` | the probe stops at the first failure and the confirm step checks what lies above |
+| `fail_if.headroom_at_below` | utilisation at N\* is by definition near 100% for the binding limit, so the rule could never pass; a threshold at a chosen N is the useful version |
+| `report.html` | rendered from the certificate on demand instead |
+
+---
+
+## 14. Versioning
 
 | Change | Version |
 |---|---|
@@ -294,21 +278,14 @@ Each error names the file, the field path, the offending value, and the fix.
 | changed limit semantics | 2 |
 | changed certificate canonicalisation | 2 |
 
-Old scenarios are not migrated automatically. A `schema = 1` file run by a v2 tool
-either runs with v1 semantics and says so in the certificate, or refuses with a
-migration guide. It never guesses.
-
 ---
 
-## 14. Authoring guidance
+## 15. Authoring guidance
 
-- **One question per scenario.** "How many escrows" and "how fast does release get"
-  are two scenarios. A combined ladder answers neither cleanly.
-- **Name the unit in the population.** Reports read better as "1,318 escrows" than
-  "N = 1,318".
-- **Start below the expected cliff.** The first rung is also a control: it proves the
-  scenario can succeed at all.
-- **Prefer `batch` over repeated steps** when modelling a loop, and say so in the
-  summary — the binding limit is different.
+- **One question per scenario.** "How many escrows" and "how fast is release" are two
+  scenarios.
+- **Choose `measured_unit` for the question.** "How many can it hold" is `last`;
+  "does it still work for one more" is `next`.
+- **Start below the expected cliff.** The first rung is a control.
 - **Set `fail_if` only after the first run.** A gate you have not seen pass is a gate
   you cannot trust.

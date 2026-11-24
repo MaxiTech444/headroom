@@ -80,19 +80,30 @@ host is.
 
 ### 4.1 Runner
 
-- Builds a fresh, empty ledger for each rung, seeded from the snapshot's network
-  passphrase and protocol version.
-- Registers the contract from WASM bytes (or, for index entries, binds to a snapshot
-  of live state).
-- Executes the scenario's `setup` steps to construct the population, then each
-  `measure` step in declared order.
-- Discards the ledger at the end of the rung. Rungs never share state; a rung is not
-  contaminated by the rung before it.
+Implemented in `crates/headroom-core/src/runner.rs` on `soroban-sdk` 29.0.1 with the
+`testutils` feature (host protocol 29).
 
-Cost settings come from the snapshot, not from the host's defaults. This is the
-single most important implementation detail: a host run against default settings can
-differ from the network's cost model, and a capacity number computed from the wrong
-cost model is worse than no number.
+- Builds a fresh, empty ledger for each rung and deploys the contract from its WASM
+  bytes. Rungs never share state.
+- Executes the `setup` steps to build the population, then each `measure` step in
+  declared order. Authorization is mocked (`Env::mock_all_auths`); the certificate
+  records the auth mode.
+- **Rebuilds the host from a ledger snapshot** before every measured call and every 64
+  setup calls. A long-lived test host keeps every entry it ever created in its storage
+  map and meters map operations by size, so CPU would grow with the population even
+  for a call that touches three entries (measured: 289k instructions at N = 10, 1.02M at
+  N = 1,000 for the same registration, before this change; 279,103 at every N after it).
+  A network host only ever holds one transaction's footprint, which the rebuild
+  reproduces.
+- Seeds each rebuilt host's PRNG from `(seed, N, rebuild count)`. Every new test host
+  starts from a zero seed, and mocked auth draws nonces from it, so a rebuilt host would
+  otherwise reissue a nonce already stored on the ledger (`Error(Auth, ExistingValue)`).
+
+**Limits.** The host's own resource-limit check panics on the first crossing, so it is
+turned off; the runner ranks every metric against the snapshot itself (§4.3). CPU and
+memory still stop at the snapshot's `tx_max_instructions` and `tx_memory_limit` through
+the host budget. Setup calls are checked against every per-transaction limit as they
+run; entry and key sizes are checked once the population is built.
 
 ### 4.2 Meter
 
@@ -158,23 +169,17 @@ makes the certificate a complete description of what happened.
 
 ### 4.5 Error taxonomy
 
-Failures are classified, because "transaction failed" is not a finding:
+"Transaction failed" is not a finding, so every failure is one of two kinds:
 
-| Class | Meaning | Example |
+| Kind | Meaning | Result |
 |---|---|---|
-| `limit_exceeded` | a metered limit was crossed | write entries 201 / 200 |
-| `entry_size_exceeded` | a single entry exceeded 65,536 B | instance vector overflow |
-| `footprint_violation` | touched entries outside the declared footprint | missing key in footprint |
-| `contract_error` | the contract returned an error | `InsufficientBalance` |
-| `host_error` | the host rejected the invocation | resource limit during execution |
-| `setup_failure` | the population could not be built | auth failure while seeding |
-| `scenario_invalid` | config could not produce a plan | unknown key, bad reference |
+| **limit crossed** | a metered value exceeded its snapshot limit, in setup or in a measured step, or the host budget ran out of CPU or memory | the rung fails, with every crossed limit, the step, the unit and the responsible entry recorded |
+| **call failed** | a contract error (`contract_error`) or any other host error (`host_error`) | the whole run stops with exit 2 and the host's diagnostic events |
+| scenario invalid | config could not produce a plan | rejected before execution, exit 2 |
 
-Only `limit_exceeded`, `entry_size_exceeded` and `footprint_violation` count as a
-capacity cliff. A contract error at scale is a correctness bug and is reported as
-such — attaching it to a capacity number would be dishonest.
-
----
+Only a crossed limit is a capacity cliff. A contract error at scale is a correctness
+bug — attaching it to a capacity number would be dishonest — so it stops the run and
+names the step, the unit and the error.
 
 ## 5. Certificates
 
@@ -227,8 +232,8 @@ The chain also links:
 independently:
 
 1. **Integrity** — recompute the hash chain.
-2. **Reproduction** — re-run the boundary rung and its neighbours, recompute
-   `measurement_hash`, and compare measured values exactly (integers, no tolerance: the host is deterministic).
+2. **Reproduction** — check the scenario, WASM and snapshot are the ones named, then
+   re-run `N*` and the first failing rung and compare their reports exactly (integers, no tolerance: the host is deterministic).
 3. **Drift** — report whether the pinned snapshot still matches current network
    settings, and whether the WASM hash still matches the artifact.
 
@@ -258,18 +263,18 @@ trust a number they did not compute.
 
 ## 7. Performance budget
 
-| Operation | Target |
-|---|---|
-| One rung at N = 1,000 with 5 operations | < 250 ms |
-| Full ladder, 12 rungs, N up to 50,000 | < 20 s |
-| `verify` of a 12-rung certificate | < 5 s |
-| Peak memory at N = 50,000 | < 1 GiB |
+| Operation | Target | Measured at v0.1 (release build, one core) |
+|---|---|---|
+| One rung at N = 1,000 with one setup step | < 250 ms | ~360 ms (`registry-persistent`) |
+| Registry ladder, 19 rungs, N up to 3,808 | — | 14 s |
+| Ladder to N = 20,000 (9 rungs, growth 2) | < 20 s for 12 rungs to 50,000 | 55 s – 2 min 16 s |
+| `verify` | < 5 s | 0.05 s (payout), 1.7 s (registry), 70–90 s at N\* = 20,000 (rebuilds the whole population) |
+| Six committed scenarios end to end | — | ~5 min |
 
-The budget exists because a capacity tool that takes an hour will not be run before
-a design decision. If a scenario exceeds it, the answer is smaller rungs and
-extrapolation with a stated model — not a longer wait.
-
----
+The budget is **not met** above a few thousand units. Building a population is one host
+invocation per unit, plus a ledger snapshot every 64 calls, so cost grows faster than
+linearly. The next step is to seed population state directly instead of invoking a
+contract N times (see `ROADMAP.md`), which is also what A4's 100,000 needs.
 
 ## 8. What is deliberately not built
 
