@@ -1,0 +1,31 @@
+name: Capacity
+
+# Re-runs every committed scenario from a clean checkout and fails if any
+# recomputed measurement differs from the committed certificate.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: reproduce every certificate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - run: cargo build --release --locked -p headroom-cli
+      - name: Verify every committed certificate
+        run: |
+          for cert in evidence/*.cert.json; do
+            target/release/headroom verify "$cert"
+          done
+      - name: Re-run every scenario and compare measurement hashes
+        run: python3 scripts/check-evidence.py target/release/headroom
+      - name: Capacity Index matches the certificates
+        run: target/release/headroom index --check
