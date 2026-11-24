@@ -1,0 +1,78 @@
+{
+  "claim": "registry-instance holds 1486 members; the 1487-th registration is rejected",
+  "network": "testnet",
+  "checked_at": "2026-11-23T23:10:43Z",
+  "contract": "CDFHZFK2MSMVKAPFMJTHSP3E7MQHMUJZYG7HKBJTEJBLDRE7Y4OPLTZS",
+  "contract_link": "https://lab.stellar.org/r/testnet/contract/CDFHZFK2MSMVKAPFMJTHSP3E7MQHMUJZYG7HKBJTEJBLDRE7Y4OPLTZS",
+  "wasm_sha256": "2e84e9b6cc96c8865ef2ce346258d75e012a6ef0e187cdb38b2a5e88f022a8f6",
+  "certificate": "evidence/registry-instance-overflow.cert.json",
+  "certificate_measurement_hash": "f736a4a668327a730661bfc15d0cf51cadfce876436c1529e509b1a0b2078ce4",
+  "population": {
+    "seed": "registry-v1",
+    "role": "member",
+    "units": 1486,
+    "batches": [
+      {
+        "first_unit": 0,
+        "members": 250,
+        "count_after": 250,
+        "tx": "c4a4371682fbb5157451ebd79e1e52698194cfd8cfcd30ef05e9656d3b893c7b",
+        "link": "https://stellar.expert/explorer/testnet/tx/c4a4371682fbb5157451ebd79e1e52698194cfd8cfcd30ef05e9656d3b893c7b"
+      },
+      {
+        "first_unit": 250,
+        "members": 250,
+        "count_after": 500,
+        "tx": "18be8fa5a10214a68466786f5dcd48d92114aa5fc55b9f2a1bba08dcc3af98dd",
+        "link": "https://stellar.expert/explorer/testnet/tx/18be8fa5a10214a68466786f5dcd48d92114aa5fc55b9f2a1bba08dcc3af98dd"
+      },
+      {
+        "first_unit": 500,
+        "members": 250,
+        "count_after": 750,
+        "tx": "a8fee1bd828226f04e18afb1b8d532f492e1b7c5033260913b6c85e0a0c6465e",
+        "link": "https://stellar.expert/explorer/testnet/tx/a8fee1bd828226f04e18afb1b8d532f492e1b7c5033260913b6c85e0a0c6465e"
+      },
+      {
+        "first_unit": 750,
+        "members": 250,
+        "count_after": 1000,
+        "tx": "1b16625309afb0797b99f9a34cd649f01856ad0c2c47e4b5cfac88c537cbf990",
+        "link": "https://stellar.expert/explorer/testnet/tx/1b16625309afb0797b99f9a34cd649f01856ad0c2c47e4b5cfac88c537cbf990"
+      },
+      {
+        "first_unit": 1000,
+        "members": 250,
+        "count_after": 1250,
+        "tx": "f3f107d333ce6df1c382389a2fd986b8a28f0844108b998156b420824b8dd581",
+        "link": "https://stellar.expert/explorer/testnet/tx/f3f107d333ce6df1c382389a2fd986b8a28f0844108b998156b420824b8dd581"
+      },
+      {
+        "first_unit": 1250,
+        "members": 236,
+        "count_after": 1486,
+        "tx": "28768278659e8d83773bf0f7c6726a760f26c555acde2baddb222f99d755ab48",
+        "link": "https://stellar.expert/explorer/testnet/tx/28768278659e8d83773bf0f7c6726a760f26c555acde2baddb222f99d755ab48"
+      }
+    ]
+  },
+  "instance_entry": {
+    "onchain_ledger_entry_bytes": 65520,
+    "onchain_ledger_entry_data_bytes": 65512,
+    "offline_entry_bytes_at_n_star": 65520,
+    "match": true,
+    "last_modified_ledger": 5890358
+  },
+  "overflow_attempt": {
+    "unit": 1486,
+    "member": "GDDJPBMCMWPSLA2HYP3NE3USOHI5N43F6SYOCCFTKIA47VPCDYMZUJTA",
+    "rejected": true,
+    "tx": "5a46c99f646212bee771676a5f1dc107fc0a5ff2abba72ee4bfe11f5149efd36",
+    "link": "https://stellar.expert/explorer/testnet/tx/5a46c99f646212bee771676a5f1dc107fc0a5ff2abba72ee4bfe11f5149efd36",
+    "result_code": "ResourceLimitExceeded",
+    "network_reported_entry_bytes": 65564,
+    "network_reported_limit_bytes": 65536,
+    "headroom_predicted_entry_bytes": 65564,
+    "cli_output": "\u2139\ufe0f  Simulating transaction\u2026\n\u2139\ufe0f  Signing transaction: 5a46c99f646212bee771676a5f1dc107fc0a5ff2abba72ee4bfe11f5149efd36\n\ud83c\udf0e Sending transaction\u2026\n\u274c Error event: [{\"symbol\":\"error\"},{\"error\":{\"budget\":\"exceeded_limit\"}}] = {\"vec\":[{\"string\":\"ContractData size exceeds network config maximum size\"},{\"u64\":\"65564\"},{\"u64\":\"65536\"}]}\n\u274c error: transaction submission failed: Some(\n    TransactionResult {\n        fee_charged: 32263,\n        result: TxFailed(\n            VecM(\n                [\n                    OpInner(\n                        InvokeHostFunction(\n                            ResourceLimitExceeded,\n                        ),\n                    ),\n                ],\n            ),\n        ),\n        ext: V0,\n    },\n)"
+  }
+}
