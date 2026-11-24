@@ -1,0 +1,2788 @@
+{
+  "contract": {
+    "size": 4147,
+    "wasm_path": "contracts/fixtures/wasm/escrow.wasm",
+    "wasm_sha256": "020e57e33ac04179bd04abb965a80145820189289da7005486eb3eea1e653473"
+  },
+  "environment": {
+    "arch": "x86_64",
+    "os": "linux"
+  },
+  "hash": "5ad7d22777566a621b10342fe68f0550ba6086403a324e53eef47eecae62a9dc",
+  "host": {
+    "auth_mode": "mocked (Env::mock_all_auths)",
+    "protocol_version": 29,
+    "soroban_sdk": "29.0.1"
+  },
+  "hypothetical": false,
+  "limits": {
+    "effective": {
+      "contract_data_entry_size_bytes": 65536,
+      "contract_data_key_size_bytes": 250,
+      "contract_max_size_bytes": 131072,
+      "ledger_max_dependent_tx_clusters": 3,
+      "ledger_max_instructions": 580000000,
+      "ledger_max_tx_count": 2000,
+      "ledger_max_write_bytes": 297000,
+      "ledger_max_write_ledger_entries": 2000,
+      "max_entry_ttl": 3110400,
+      "min_persistent_ttl": 2073600,
+      "tx_max_contract_events_size_bytes": 16384,
+      "tx_max_disk_read_bytes": 200000,
+      "tx_max_disk_read_entries": 200,
+      "tx_max_footprint_entries": 400,
+      "tx_max_instructions": 400000000,
+      "tx_max_size_bytes": 132096,
+      "tx_max_write_bytes": 132096,
+      "tx_max_write_ledger_entries": 200,
+      "tx_memory_limit": 41943040
+    },
+    "snapshot_hash": "28f344e3621da892030bfe6ed31e38bc6a43e02e454cbbbc3f52a4fa8179e97c",
+    "snapshot_path": "limits/mainnet-p30.json"
+  },
+  "measurement_hash": "bc7e0e442d3a925ac1cee1771485a46724c900757507bcf2c8eefb40051e60a6",
+  "model": [
+    {
+      "intercept": 455995.0,
+      "metric": "cpu_instructions",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 1226082.0,
+      "metric": "memory_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 5.0,
+      "metric": "footprint_entries",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 1.0,
+      "metric": "disk_read_entries",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 0.0,
+      "metric": "disk_read_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 2.0,
+      "metric": "write_entries",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 444.0,
+      "metric": "write_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 4.0,
+      "metric": "event_return_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 368.0,
+      "metric": "entry_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    },
+    {
+      "intercept": 84.0,
+      "metric": "key_bytes",
+      "per_unit": 0.0,
+      "points": 9,
+      "r2": 1.0
+    }
+  ],
+  "network": {
+    "name": "mainnet",
+    "passphrase": "Public Global Stellar Network ; September 2015",
+    "protocol_version": 30,
+    "snapshot_ledger": 65637489
+  },
+  "policy": {
+    "passed": true,
+    "rules": {
+      "n_star_below": 20000
+    }
+  },
+  "result": {
+    "at_n_star": [
+      {
+        "limit": "contract_data_key_size_bytes",
+        "limit_value": 250,
+        "margin": 166,
+        "measured": 84,
+        "metric": "key_bytes",
+        "utilisation_ppm": 336000
+      },
+      {
+        "limit": "tx_memory_limit",
+        "limit_value": 41943040,
+        "margin": 40716958,
+        "measured": 1226082,
+        "metric": "memory_bytes",
+        "utilisation_ppm": 29232
+      },
+      {
+        "limit": "tx_max_footprint_entries",
+        "limit_value": 400,
+        "margin": 395,
+        "measured": 5,
+        "metric": "footprint_entries",
+        "utilisation_ppm": 12500
+      },
+      {
+        "limit": "tx_max_write_ledger_entries",
+        "limit_value": 200,
+        "margin": 198,
+        "measured": 2,
+        "metric": "write_entries",
+        "utilisation_ppm": 10000
+      },
+      {
+        "limit": "contract_data_entry_size_bytes",
+        "limit_value": 65536,
+        "margin": 65168,
+        "measured": 368,
+        "metric": "entry_bytes",
+        "utilisation_ppm": 5615
+      },
+      {
+        "limit": "tx_max_disk_read_entries",
+        "limit_value": 200,
+        "margin": 199,
+        "measured": 1,
+        "metric": "disk_read_entries",
+        "utilisation_ppm": 5000
+      },
+      {
+        "limit": "tx_max_write_bytes",
+        "limit_value": 132096,
+        "margin": 131652,
+        "measured": 444,
+        "metric": "write_bytes",
+        "utilisation_ppm": 3361
+      },
+      {
+        "limit": "tx_max_instructions",
+        "limit_value": 400000000,
+        "margin": 399544005,
+        "measured": 455995,
+        "metric": "cpu_instructions",
+        "utilisation_ppm": 1139
+      },
+      {
+        "limit": "tx_max_contract_events_size_bytes",
+        "limit_value": 16384,
+        "margin": 16380,
+        "measured": 4,
+        "metric": "event_return_bytes",
+        "utilisation_ppm": 244
+      },
+      {
+        "limit": "tx_max_disk_read_bytes",
+        "limit_value": 200000,
+        "margin": 200000,
+        "measured": 0,
+        "metric": "disk_read_bytes",
+        "utilisation_ppm": 0
+      }
+    ],
+    "binding": {
+      "limit": "contract_data_key_size_bytes",
+      "limit_value": 250,
+      "margin": 166,
+      "measured": 84,
+      "metric": "key_bytes",
+      "utilisation_ppm": 336000
+    },
+    "n_star": 20000,
+    "runner_up": {
+      "limit": "tx_memory_limit",
+      "limit_value": 41943040,
+      "margin": 40716958,
+      "measured": 1226082,
+      "metric": "memory_bytes",
+      "utilisation_ppm": 29232
+    },
+    "stop": "no_cliff_below_max",
+    "unit": "escrow"
+  },
+  "rungs": [
+    {
+      "n": 100,
+      "passed": true,
+      "phase": "probe",
+      "population": 100,
+      "setup_invocations": 100,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(13921459853228924972)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 100,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(13921459853228924972)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 100,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 200,
+      "passed": true,
+      "phase": "probe",
+      "population": 200,
+      "setup_invocations": 200,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(4848169270961830301)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 200,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(4848169270961830301)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 200,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 400,
+      "passed": true,
+      "phase": "probe",
+      "population": 400,
+      "setup_invocations": 400,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(7418886029512890919)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 400,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(7418886029512890919)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 400,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 800,
+      "passed": true,
+      "phase": "probe",
+      "population": 800,
+      "setup_invocations": 800,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(1732298610280423380)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 800,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(1732298610280423380)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 800,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1600,
+      "passed": true,
+      "phase": "probe",
+      "population": 1600,
+      "setup_invocations": 1600,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(11055462796421191371)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 1600,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(11055462796421191371)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 1600,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3200,
+      "passed": true,
+      "phase": "probe",
+      "population": 3200,
+      "setup_invocations": 3200,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(551009175671078821)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 3200,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(551009175671078821)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 3200,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6400,
+      "passed": true,
+      "phase": "probe",
+      "population": 6400,
+      "setup_invocations": 6400,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(16660157732322680386)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 6400,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(16660157732322680386)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 6400,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12800,
+      "passed": true,
+      "phase": "probe",
+      "population": 12800,
+      "setup_invocations": 12800,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(14755782061873815973)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 12800,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(14755782061873815973)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 12800,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 20000,
+      "passed": true,
+      "phase": "probe",
+      "population": 20000,
+      "setup_invocations": 20000,
+      "steps": [
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 364,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(701171711189398009)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 424063
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 364
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1225618
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 440
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "create",
+          "step": "open-one-more",
+          "unit": 20000,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40717422,
+              "measured": 1225618,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29221
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65172,
+              "measured": 364,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5554
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131656,
+              "measured": 440,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3330
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399575937,
+              "measured": 424063,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1060
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        },
+        {
+          "largest_written_entry": {
+            "durability": "persistent",
+            "entry_bytes": 368,
+            "key": "Vec(Some(ScVec(VecM([Symbol(ScSymbol(StringM(Escrow))), U64(701171711189398009)]))))",
+            "key_bytes": 84
+          },
+          "metrics": {
+            "cpu_instructions": {
+              "value": 455995
+            },
+            "disk_read_bytes": {
+              "value": 0
+            },
+            "disk_read_entries": {
+              "value": 1
+            },
+            "entry_bytes": {
+              "value": 368
+            },
+            "event_count": {
+              "value": 0
+            },
+            "event_return_bytes": {
+              "value": 4
+            },
+            "footprint_entries": {
+              "value": 5
+            },
+            "key_bytes": {
+              "value": 84
+            },
+            "memory_bytes": {
+              "value": 1226082
+            },
+            "tx_size_bytes": {
+              "reason": "the transaction envelope (auth entries, footprint, signatures) is not built offline"
+            },
+            "write_bytes": {
+              "value": 444
+            },
+            "write_entries": {
+              "value": 2
+            }
+          },
+          "op": "release",
+          "step": "release-it",
+          "unit": 20000,
+          "utilisation": [
+            {
+              "limit": "contract_data_key_size_bytes",
+              "limit_value": 250,
+              "margin": 166,
+              "measured": 84,
+              "metric": "key_bytes",
+              "utilisation_ppm": 336000
+            },
+            {
+              "limit": "tx_memory_limit",
+              "limit_value": 41943040,
+              "margin": 40716958,
+              "measured": 1226082,
+              "metric": "memory_bytes",
+              "utilisation_ppm": 29232
+            },
+            {
+              "limit": "tx_max_footprint_entries",
+              "limit_value": 400,
+              "margin": 395,
+              "measured": 5,
+              "metric": "footprint_entries",
+              "utilisation_ppm": 12500
+            },
+            {
+              "limit": "tx_max_write_ledger_entries",
+              "limit_value": 200,
+              "margin": 198,
+              "measured": 2,
+              "metric": "write_entries",
+              "utilisation_ppm": 10000
+            },
+            {
+              "limit": "contract_data_entry_size_bytes",
+              "limit_value": 65536,
+              "margin": 65168,
+              "measured": 368,
+              "metric": "entry_bytes",
+              "utilisation_ppm": 5615
+            },
+            {
+              "limit": "tx_max_disk_read_entries",
+              "limit_value": 200,
+              "margin": 199,
+              "measured": 1,
+              "metric": "disk_read_entries",
+              "utilisation_ppm": 5000
+            },
+            {
+              "limit": "tx_max_write_bytes",
+              "limit_value": 132096,
+              "margin": 131652,
+              "measured": 444,
+              "metric": "write_bytes",
+              "utilisation_ppm": 3361
+            },
+            {
+              "limit": "tx_max_instructions",
+              "limit_value": 400000000,
+              "margin": 399544005,
+              "measured": 455995,
+              "metric": "cpu_instructions",
+              "utilisation_ppm": 1139
+            },
+            {
+              "limit": "tx_max_contract_events_size_bytes",
+              "limit_value": 16384,
+              "margin": 16380,
+              "measured": 4,
+              "metric": "event_return_bytes",
+              "utilisation_ppm": 244
+            },
+            {
+              "limit": "tx_max_disk_read_bytes",
+              "limit_value": 200000,
+              "margin": 200000,
+              "measured": 0,
+              "metric": "disk_read_bytes",
+              "utilisation_ppm": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scenario": {
+    "definition": {
+      "actors": {
+        "arbiter": {
+          "kind": "account",
+          "per_unit": false
+        },
+        "buyer": {
+          "kind": "account",
+          "per_unit": true
+        },
+        "seller": {
+          "kind": "account",
+          "per_unit": true
+        }
+      },
+      "contract": {
+        "adapter": "raw",
+        "wasm": "../contracts/fixtures/wasm/escrow.wasm"
+      },
+      "fail_if": {
+        "n_star_below": 20000
+      },
+      "ladder": {
+        "confirm": true,
+        "growth": 2.0,
+        "max": 20000,
+        "max_steps": 40,
+        "resolution": 1,
+        "start": 100
+      },
+      "limits": {
+        "snapshot": "../limits/mainnet-p30.json"
+      },
+      "name": "escrow-open-escrows",
+      "population": {
+        "max_units": 20000,
+        "seed": "escrow-v1",
+        "unit": "escrow"
+      },
+      "report": {},
+      "schema": 1,
+      "summary": "Open escrows held by one contract, one persistent entry each",
+      "workload": {
+        "measure": {
+          "steps": [
+            {
+              "args": [
+                {
+                  "u64": "$unit.id"
+                },
+                {
+                  "address": "$buyer"
+                },
+                {
+                  "address": "$seller"
+                },
+                {
+                  "address": "$arbiter"
+                },
+                {
+                  "i128": 100
+                }
+              ],
+              "id": "open-one-more",
+              "op": "create"
+            },
+            {
+              "args": [
+                {
+                  "u64": "$unit.id"
+                },
+                {
+                  "address": "$buyer"
+                }
+              ],
+              "id": "release-it",
+              "op": "release"
+            }
+          ]
+        },
+        "measured_unit": "next",
+        "setup": {
+          "steps": [
+            {
+              "args": [
+                {
+                  "u64": "$unit.id"
+                },
+                {
+                  "address": "$buyer"
+                },
+                {
+                  "address": "$seller"
+                },
+                {
+                  "address": "$arbiter"
+                },
+                {
+                  "i128": 100
+                }
+              ],
+              "op": "create"
+            }
+          ]
+        }
+      }
+    },
+    "hash": "ab7b19ae0ea682bdb45422debbed6259d7274fdd8618b3bd3517b7568e58608a",
+    "path": "scenarios/escrow-open-escrows.toml"
+  },
+  "schema_version": 1,
+  "tool": {
+    "name": "headroom",
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,39 @@
+# Concurrent open escrows, one persistent entry each. Expected: no cliff; the
+# cost of opening and releasing one escrow does not depend on how many exist.
+schema = 1
+name = "escrow-open-escrows"
+summary = "Open escrows held by one contract, one persistent entry each"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/escrow.wasm"
+
+[population]
+unit = "escrow"
+seed = "escrow-v1"
+max_units = 20000
+
+[actors]
+buyer = { kind = "account", per_unit = true }
+seller = { kind = "account", per_unit = true }
+arbiter = { kind = "account" }
+
+[workload.setup]
+steps = [{ op = "create", args = [{ u64 = "$unit.id" }, { address = "$buyer" }, { address = "$seller" }, { address = "$arbiter" }, { i128 = 100 }] }]
+
+[workload.measure]
+steps = [
+  { op = "create", id = "open-one-more", args = [{ u64 = "$unit.id" }, { address = "$buyer" }, { address = "$seller" }, { address = "$arbiter" }, { i128 = 100 }] },
+  { op = "release", id = "release-it", args = [{ u64 = "$unit.id" }, { address = "$buyer" }] },
+]
+
+[ladder]
+start = 100
+growth = 2.0
+max = 20000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
+
+[fail_if]
+n_star_below = 20000

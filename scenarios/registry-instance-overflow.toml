@@ -1,0 +1,40 @@
+# Every registrant is pushed onto one Vec<Address> in instance storage.
+# Prediction from the XDR encoding (docs/EVIDENCE.md, A1): each member adds
+# 44 B and the rest of the instance entry is 136 B, so the entry stays within
+# 65,536 B up to 1,486 members.
+schema = 1
+name = "registry-instance-overflow"
+summary = "Registry keeping every member in one instance-storage Vec"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/registry_instance.wasm"
+
+[population]
+unit = "registrant"
+seed = "registry-v1"
+max_units = 20000
+
+[actors]
+member = { kind = "account", per_unit = true }
+
+[workload]
+# The measured call is the registration that creates the N-th member.
+measured_unit = "last"
+
+[workload.setup]
+steps = [{ op = "register", args = [{ address = "$member" }] }]
+
+[workload.measure]
+steps = [{ op = "register", id = "register-nth", args = [{ address = "$member" }] }]
+
+[ladder]
+start = 100
+growth = 1.6
+max = 20000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
+
+[fail_if]
+binding_limit_in = ["contract_data_entry_size_bytes"]

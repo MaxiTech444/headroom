@@ -1,0 +1,28 @@
+# One transaction credits N recipients. CPU is not expected to bind: the
+# 200-entry write cap is.
+schema = 1
+name = "payout-batch-size"
+summary = "Batch payout: recipients credited in one transaction"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/payout.wasm"
+
+[population]
+unit = "recipient"
+seed = "payout-v1"
+max_units = 10000
+
+[workload.measure]
+steps = [{ op = "payout", id = "pay-n", args = [{ u32 = "$n" }, { i128 = 10 }] }]
+
+[ladder]
+start = 10
+growth = 1.6
+max = 10000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
+
+[fail_if]
+binding_limit_in = ["tx_max_write_ledger_entries"]

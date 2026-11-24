@@ -1,0 +1,40 @@
+# Balance per holder. A transfer touches two balance entries whatever the
+# number of holders. This is the deliberate negative result: no cliff.
+schema = 1
+name = "token-holder-balances"
+summary = "Token with one balance entry per holder"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/token.wasm"
+constructor = [{ address = "$admin" }]
+
+[population]
+unit = "holder"
+seed = "token-v1"
+max_units = 20000
+
+[actors]
+admin = { kind = "account" }
+treasury = { kind = "account" }
+holder = { kind = "account", per_unit = true }
+
+[workload.setup]
+steps = [{ op = "mint", args = [{ address = "$holder" }, { i128 = 100 }] }]
+
+[workload.measure]
+steps = [
+  { op = "mint", id = "mint-new-holder", args = [{ address = "$holder" }, { i128 = 100 }] },
+  { op = "transfer", id = "transfer-out", args = [{ address = "$holder" }, { address = "$treasury" }, { i128 = 40 }] },
+]
+
+[ladder]
+start = 100
+growth = 2.0
+max = 20000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
+
+[fail_if]
+n_star_below = 20000

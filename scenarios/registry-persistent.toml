@@ -1,0 +1,37 @@
+# The fix for registry-instance-overflow: one persistent entry per member and a
+# counter in instance storage. Expected: no cliff, flat cost per registration.
+schema = 1
+name = "registry-persistent"
+summary = "Registry with one persistent entry per member"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/registry_persistent.wasm"
+
+[population]
+unit = "registrant"
+seed = "registry-v1"
+max_units = 20000
+
+[actors]
+member = { kind = "account", per_unit = true }
+
+[workload]
+measured_unit = "last"
+
+[workload.setup]
+steps = [{ op = "register", args = [{ address = "$member" }] }]
+
+[workload.measure]
+steps = [{ op = "register", id = "register-nth", args = [{ address = "$member" }] }]
+
+[ladder]
+start = 100
+growth = 2.0
+max = 20000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
+
+[fail_if]
+n_star_below = 20000

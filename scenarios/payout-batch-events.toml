@@ -1,0 +1,25 @@
+# The same payout, emitting one event per recipient. Events and the return
+# value share 16,384 B per transaction, which may bind before the write cap.
+schema = 1
+name = "payout-batch-events"
+summary = "Batch payout that emits one event per recipient"
+
+[contract]
+adapter = "raw"
+wasm = "../contracts/fixtures/wasm/payout.wasm"
+
+[population]
+unit = "recipient"
+seed = "payout-v1"
+max_units = 10000
+
+[workload.measure]
+steps = [{ op = "payout_notify", id = "pay-and-notify-n", args = [{ u32 = "$n" }, { i128 = 10 }] }]
+
+[ladder]
+start = 10
+growth = 1.6
+max = 10000
+
+[limits]
+snapshot = "../limits/mainnet-p30.json"
