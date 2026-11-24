@@ -4,9 +4,10 @@
 > off to the tools around it, so the ecosystem gains a chain of evidence rather than
 > another silo.
 >
-> None of these handoffs exists yet. The repository is specification only; what
-> follows is the boundary Headroom intends to respect, written down so it can be
-> checked against the implementation once there is one.
+> None of these handoffs exists yet. Headroom v0.1 is implemented and produces
+> certificates; the integrations below are the boundary it intends to respect, written
+> down so each can be checked when it is built. The certificate fields they would read
+> (`result.binding`, `result.n_star`, `model`) exist today.
 
 ---
 
@@ -157,7 +158,7 @@ repository:
 - uses: MaxiTech444/headroom@<pinned-sha>
   with:
     scenario: scenarios/escrow.toml
-    limits: limits/mainnet-p29-slp0007.json
+    limits: limits/mainnet-p30.json
     fail-if-n-star-below: "1200"
     report-path: capacity-report.md
 ```

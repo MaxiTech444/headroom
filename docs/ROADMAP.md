@@ -5,6 +5,33 @@
 
 ---
 
+## Status: v0.1 delivered
+
+| Week | Definition of done | Result |
+|---|---|---|
+| 1 | registry instance-entry size within 1% of arithmetic | **exact**: 136 + 44·N bytes, predicted from XDR, measured to the byte |
+| 2 | `N* = 1,3xx` with the entry-size limit, verified elsewhere | **N\* = 1,486**, binding `contract_data_entry_size_bytes`; `verify` re-runs the boundary; confirmed on testnet |
+| 3 | token: no cliff below 100,000; payout fails ~100 with CPU < 20% | token: no cliff below **20,000** (performance, see below); payout fails at **201** (writes) and **137** (events) with CPU at 6.4% and 3.6% |
+| 4 | clone → build → verify in ten minutes | fixture WASM and snapshots committed; `cargo build --release && headroom verify <cert>` needs no network |
+
+Done differently from the plan: only the `raw` adapter exists (adapter creep was the
+named risk), the measurement host is rebuilt from a ledger snapshot before every
+measured call (to keep CPU independent of unrelated state), and the HTML report is
+rendered on demand. Week 3's 100,000 target became 20,000 because population building
+is per-unit.
+
+## Next, in order
+
+1. **Seed populations directly.** Write setup state into the ledger snapshot instead of
+   invoking the contract N times; this unblocks 100,000-unit runs and fast `verify`.
+2. **Protocol 30 host** when `soroban-sdk` 30 is stable, so the cost model matches the
+   network the limits come from.
+3. **Contention analysis**, after deriving the per-cluster bound from CAP-0063.
+4. **Rent model**, from the host's per-call rent ledger-bytes.
+5. **More testnet cross-checks**: the payout events boundary is the next candidate.
+
+---
+
 ## 0. Sequencing principle
 
 The order is dictated by one rule: **each milestone must make the previous one
@@ -25,7 +52,7 @@ dashboards.
 **Goal:** execute a population and measure it, with no ladder and no reporting.
 
 - Workspace skeleton, pinned toolchain, CI (fmt, clippy, tests, doc links).
-- Limit snapshot loader with hash verification, plus `limits/mainnet-p29-slp0007.json`
+- Limit snapshot loader with hash verification, plus `limits/mainnet-p30.json`
   generated from the live network settings.
 - Scenario schema v1 for a single rung: contract, population, setup, one measured
   step. No ladder yet.

@@ -36,6 +36,36 @@ Missing any one of these turns a certificate into a screenshot.
 
 ## 3. The five artifacts
 
+### Status at v0.1
+
+| Artifact | Status | Evidence |
+|---|---|---|
+| A1 predictable cliff | **met, exactly** — predicted 1,486 from XDR, measured 1,486, confirmed on testnet | [certificate](../evidence/registry-instance-overflow.md), [testnet receipt](testnet/registry-instance-overflow.json) |
+| A2 redesign moves the ceiling | **met** — one persistent entry per member: no cliff below 20,000, flat cost | [certificate](../evidence/registry-persistent.md) |
+| A3 events bind first | **met** — 136 recipients with one event each vs 200 without; CPU 3.6% | [events](../evidence/payout-batch-events.md), [writes](../evidence/payout-batch-size.md) |
+| A4 published negative result | **met at 20,000, not 100,000** — token and escrow: no cliff below 20,000 | [token](../evidence/token-holder-balances.md), [escrow](../evidence/escrow-open-escrows.md) |
+| A5 reproduction by a stranger | **implemented, not yet run on GitHub** — `capacity.yml` re-runs every scenario and compares measurement hashes; locally all six reproduce | [`capacity.yml`](../.github/workflows/capacity.yml) |
+
+A4 stops at 20,000 because building the population is per-unit invocations; 100,000
+waits on faster population building (see `ROADMAP.md`). The claim made is the one
+measured: no cliff below 20,000.
+
+### A1, cross-checked on the network
+
+The registry certificate's boundary was rebuilt on Stellar testnet with the same
+WASM (sha256 `2e84e9b6…`) and the same 1,486 derived addresses, in six batched
+transactions ([`scripts/testnet_proof.py`](../scripts/testnet_proof.py)):
+
+- the contract instance entry on testnet is **65,520 bytes** — Headroom's offline
+  measurement at N\* to the byte;
+- the 1,487th registration was submitted and failed on-chain with
+  `ResourceLimitExceeded`, the host reporting *"ContractData size exceeds network config
+  maximum size"* with **65,564 > 65,536** — exactly the size Headroom measured for the
+  failing rung.
+
+This is the planned v1.0 cross-check ("the offline method agrees with the chain"), done
+for one design at v0.1.
+
 ### A1 — A contract with a cliff you can predict in advance
 
 **What:** `contracts/fixtures/registry` stores every registrant in one instance
@@ -106,8 +136,8 @@ numbers in `evidence/` are true today, not true once.
 2. **Self-describing.** Contract hash, limit snapshot hash, scenario hash, tool
    version, environment. A reader should not need the repository to understand an
    artifact.
-3. **Boundary-explicit.** `N*` is reported with its interval. "1,318" means "passes
-   at 1,318, fails at 1,319" only when the interval says so.
+3. **Boundary-explicit.** `N*` is reported with its interval. "1,486" means "passes
+   at 1,486, fails at 1,487" only when the interval says so.
 4. **Attributed.** A failure names a limit. An unattributed failure is a bug report,
    not a result.
 5. **Reproducible.** The report's first section is the exact command.
@@ -136,18 +166,17 @@ doubled and fee rates halved; a comparison across that boundary is meaningless.
 `docs/CAPACITY-INDEX.md` describes the index; this section describes what a reader
 sees when they arrive.
 
-For each indexed design, one page. The values below are the README's illustrative
-registry example and show the format only; no run has produced them.
+For each indexed design, one page. The registry entry, from its certificate:
 
 ```text
-Design:      registry — every registrant in one instance Vec
-Measured:    <date>, Protocol 29 + SLP-0007
-Contract:    <contract id>, WASM sha256 <hash>
-Scenario:    registry-instance-overflow.toml (hash <hash>)
-N*:          1,362   (interval 1,362–1,363)
-Binding:     contract_data_entry_size_bytes  (65,498 / 65,536 = 99.9%)
-Runner-up:   tx_write_bytes (65,498 / 132,096 = 49.6%)
-Marginal:    +48 bytes of state per registrant
+Design:      registry — every member in one instance-storage Vec
+Measured:    mainnet limits, protocol 30, ledger 65,637,489 (snapshot sha256 28f344e3…)
+Contract:    registry_instance.wasm, 918 bytes, sha256 2e84e9b6…
+Scenario:    scenarios/registry-instance-overflow.toml
+N*:          1,486   (passes at 1,486, fails at 1,487)
+Binding:     contract_data_entry_size_bytes  (65,564 / 65,536 at 1,487)
+Runner-up:   tx_max_write_bytes at N* (65,520 / 132,096 = 49.6%)
+Marginal:    +44 bytes of state and +2,176 CPU instructions per registrant (R² = 1.0)
 Reproduce:   headroom verify evidence/registry-instance-overflow.cert.json
 ```
 

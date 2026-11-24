@@ -10,7 +10,7 @@
 | [../README.md](../README.md) | what the project is, in one page |
 | [PROBLEM.md](PROBLEM.md) | why capacity is the missing measurement |
 | [LANDSCAPE.md](LANDSCAPE.md) | how it differs from every adjacent tool |
-| [EVIDENCE.md](EVIDENCE.md) | what will count as proof |
+| [EVIDENCE.md](EVIDENCE.md) | what counts as proof, and the v0.1 results including the testnet cross-check |
 
 ## Design
 

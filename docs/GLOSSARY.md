@@ -90,7 +90,7 @@ workload, ladder, limits and policy. The question, in full.
 (live 2026-10-22) which raised per-ledger caps and halved resource fee rates.
 
 **Unit** — one element of the population: a user, an escrow, a listing, a proposal. The
-noun in the report ("1,318 escrows").
+noun in the report ("1,486 registrants").
 
 **Utilisation** — `measured / limit` for one resource on one operation. A fraction;
 above 1.0 is a failure.

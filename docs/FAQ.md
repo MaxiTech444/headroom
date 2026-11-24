@@ -12,9 +12,9 @@ network and measures throughput, latency and error rate under concurrency. Headr
 generates **state** and measures at what population a contract's own resource usage
 crosses a protocol limit.
 
-A load test at 500 requests/second will not tell you that your registry dies at 1,362
-registrants (the README's illustrative example), because you would have to register
-1,362 accounts to find out, and even
+A load test at 500 requests/second will not tell you that your registry dies at 1,487
+registrants (the measured registry fixture), because you would have to register
+1,487 accounts to find out, and even
 then you would see failures without knowing which limit caused them.
 
 They are complementary: Headroom tells you which N is interesting, a load test tells
@@ -156,7 +156,7 @@ finds a wall everywhere is measuring its own assumptions.
 ### Why does the report show a "runner-up" limit?
 
 Because the second-nearest limit determines what happens *after* you fix the first.
-A design that moves from "entry size at 1,318" to "write bytes at 1,400" has not been
+A design that moves from "entry size at 1,486" to "write bytes at 1,400" has not been
 fixed; it has been moved. Reporting the margin to the runner-up is what lets a team
 choose a fix that buys real room instead of buying a week.
 

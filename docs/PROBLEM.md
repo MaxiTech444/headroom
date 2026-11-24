@@ -13,7 +13,7 @@ A Soroban transaction declares a footprint, executes, and is metered against a
 fixed set of per-transaction limits. Every limit is expressed as a property of
 *that transaction*:
 
-| Per-transaction limit | Value (Protocol 29) |
+| Per-transaction limit | Value (mainnet, protocol 30) |
 |---|---:|
 | CPU instructions | 400,000,000 |
 | Memory | 40 MiB |
@@ -133,7 +133,7 @@ have different cliffs at different N with different costs. Headroom measures all
 three from the same scenario, so the choice becomes evidence-based.
 
 **Auditors and reviewers.** "This is unbounded" is a comment. "This fails at
-N = 1,318, here is the certificate and the four-second reproduction" is a finding.
+N = 1,487, here is the certificate and the four-second reproduction" is a finding.
 
 **Protocol maintainers and SLP authors.** When limits move — as they did with
 SLP-0007 on 2026-10-22, doubling per-ledger entry caps and halving resource fee
@@ -186,7 +186,7 @@ compare designs instead of arguing about them.
   adjective.
 - After the next SLP changes the limits, the Capacity Index shows exactly which
   designs lost capacity and by how much, within a day of the upgrade.
-- The phrase "we found the cliff at 1,318" becomes normal in Soroban code review.
+- The phrase "we found the cliff at 1,487" becomes normal in Soroban code review.
 
 None of that requires new protocol features, a network, or a funded account. It
 requires measuring the axis nobody measured.

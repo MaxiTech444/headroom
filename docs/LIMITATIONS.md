@@ -7,8 +7,8 @@
 
 ## 1. Capacity is a property of a scenario, not of a contract
 
-The single most important limitation. `N* = 1,318` is only meaningful as
-"`N* = 1,318` **for this population, these operations, this ordering, under these
+The single most important limitation. `N* = 1,486` is only meaningful as
+"`N* = 1,486` **for this population, these operations, this ordering, under these
 limits**". Change "release" to "dispute and resolve" and the number changes, because
 the event and write profile changes.
 
@@ -145,3 +145,15 @@ Deliberately, the following remain someone else's job:
 | How do I build it at all? | Soroban Forge |
 
 The boundaries are not modesty. They are what makes a single number trustworthy.
+
+---
+
+## 13. Specific to v0.1
+
+| Limitation | Effect | What would remove it |
+|---|---|---|
+| **Host protocol 29, network protocol 30.** The in-process host comes from `soroban-sdk` 29.0.1, the newest stable release; mainnet and testnet run protocol 30. | Cost-model changes in protocol 30 are not reflected in CPU and memory. Limits come from the protocol-30 snapshot. The registry result was cross-checked on protocol-30 testnet and matched to the byte. | Move to `soroban-sdk` 30 when it is stable. |
+| **Auth is mocked.** | Signature verification is not metered. Each address that authorizes a call adds a nonce entry to the call's writes, as a non-source-account signer does on the network. | Real signing for the actors (planned). |
+| **`tx_size_bytes` is not measured.** | `tx_max_size_bytes` (132,096 B) can never be reported as binding. | Building the envelope offline. |
+| **Populations above ~20,000 are slow.** | Setup is one host invocation per unit; ladders to 20,000 take 1–2 minutes and verifying such a certificate 70–90 s. A4 is claimed at 20,000, not 100,000. | Seeding population state directly into the ledger snapshot. |
+| **Contention analysis and the rent model are not implemented.** | Neither appears in reports. | The CAP-0063 bound (contention) and the rent fee formula, both specified in `LIMITS-AND-METRICS.md`. |

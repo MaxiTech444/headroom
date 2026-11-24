@@ -106,9 +106,9 @@ those diffs are the ones a reviewer will need to find again in six months.
 
 | Tool | Version | Why pinned |
 |---|---|---|
-| Rust | pinned in `rust-toolchain.toml` | host behaviour and cost accounting can shift between releases |
+| Rust | 1.100.0, pinned in `rust-toolchain.toml` (the Stellar CLI refuses 1.91.0 for contracts) | host behaviour and cost accounting can shift between releases |
 | target | `wasm32v1-none` | the target the network accepts |
-| Stellar CLI | pinned in CI | fixture deployment parity |
+| Stellar CLI | 28.0.0, pinned in CI | identical fixture WASM; `scripts/build-fixtures.sh --check` |
 | OS | Linux x64 in CI | the supported measurement platform for v0.1 |
 
 A result produced on an unlisted platform is welcome as a report, but it is not

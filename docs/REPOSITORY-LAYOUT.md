@@ -10,86 +10,34 @@
 
 ```text
 headroom/
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE                      MIT OR Apache-2.0
-├── Cargo.toml                   workspace: three crates, pinned toolchain
-├── rust-toolchain.toml           pinned, because measurements depend on it
-├── .github/
-│   └── workflows/
-│       ├── ci.yml               format, clippy, tests, docs links
-│       ├── capacity.yml         runs the fixture scenarios, uploads certificates
-│       └── index.yml            validates the Capacity Index on every PR
-├── docs/
-│   ├── README.md                documentation index
-│   ├── PROBLEM.md
-│   ├── LANDSCAPE.md
-│   ├── ARCHITECTURE.md
-│   ├── SCENARIO-FORMAT.md
-│   ├── LIMITS-AND-METRICS.md
-│   ├── REPOSITORY-LAYOUT.md     (this file)
-│   ├── EVIDENCE.md
-│   ├── CAPACITY-INDEX.md
-│   ├── ROADMAP.md
-│   ├── INTEGRATIONS.md
-│   ├── LIMITATIONS.md
-│   ├── FAQ.md
-│   ├── DECISIONS.md
-│   └── GLOSSARY.md
+├── README.md, CONTRIBUTING.md, LICENSE-MIT, LICENSE-APACHE
+├── Cargo.toml, Cargo.lock      workspace: three crates
+├── rust-toolchain.toml         pinned (1.100.0, wasm32v1-none)
+├── .github/workflows/
+│   ├── ci.yml                  fmt, clippy, tests; fixture tests and WASM check; doc links
+│   └── capacity.yml            verify every certificate, re-run every scenario, check the index
 ├── crates/
-│   ├── headroom-core/
-│   │   ├── Cargo.toml
-│   │   └── src/
-│   │       ├── lib.rs
-│   │       ├── runner/          host setup, ledger seeding, invocation
-│   │       ├── meter/           resource capture, entry sizing, ledger diff
-│   │       ├── attribute/       limit ranking, per-key attribution, contention
-│   │       ├── ladder/          probe, refine, confirm, resume
-│   │       ├── certificate/     canonical form, hashing, verification
-│   │       └── rent/            modelled per-entry and per-population rent
-│   ├── headroom-scenario/
-│   │   └── src/
-│   │       ├── lib.rs
-│   │       ├── schema/          serde types, unknown-key rejection, version gate
-│   │       ├── population/      actor and unit generation from seed
-│   │       ├── steps/           reference resolution, batch expansion
-│   │       ├── limits/          snapshot loading and hash verification
-│   │       └── adapters/        declarative adapter data (escrow, registry, ...)
-│   └── headroom-cli/
-│       └── src/
-│           ├── main.rs
-│           ├── cmd_limits.rs
-│           ├── cmd_run.rs
-│           ├── cmd_report.rs
-│           ├── cmd_verify.rs
-│           └── cmd_index.rs
-├── contracts/
-│   └── fixtures/
-│       ├── registry/            deliberately overflows instance storage
-│       ├── escrow/              three-party flow, one entry per escrow
-│       ├── token/               balance per holder
-│       ├── nft-collection/      enumeration and ownership
-│       ├── orderbook/           sorted book in persistent entries
-│       └── payout/              batch loop that breaks the write cap
-├── scenarios/
-│   ├── registry-instance-overflow.toml
-│   ├── escrow-open-escrows.toml
-│   ├── token-holder-balances.toml
-│   ├── nft-enumeration.toml
-│   ├── orderbook-depth.toml
-│   └── payout-batch-size.toml
-├── limits/
-│   ├── mainnet-p29-slp0007.json
-│   ├── testnet-p29.json
-│   └── README.md                how to produce a new snapshot
-├── index/
-│   ├── index.json               the public list of measured designs
-│   ├── README.md                entry criteria and how to add one
-│   └── entries/                 one folder per indexed contract
-└── evidence/
-    ├── registry-instance-overflow.md
-    ├── registry-instance-overflow.cert.json
-    └── ...
+│   ├── headroom-scenario/src/  canonical.rs, error.rs, identity.rs, ladder.rs, limits.rs, scenario.rs
+│   ├── headroom-core/src/      metrics.rs, runner.rs, certificate.rs, report.rs, index.rs
+│   │   └── tests/fixtures.rs   the runner against the real fixture WASM
+│   └── headroom-cli/src/       main.rs: limits | run | report | verify | index
+├── contracts/fixtures/         a separate workspace
+│   ├── registry-instance/      deliberately overflows instance storage
+│   ├── registry-persistent/    the fix: one entry per member
+│   ├── escrow/                 one entry per escrow
+│   ├── token/                  balance per holder
+│   ├── payout/                 batch credits, with and without events
+│   └── wasm/                   the built WASM, committed; certificates name these bytes
+├── scenarios/                  six scenarios
+├── limits/                     mainnet-p30.json, testnet-p30.json
+├── evidence/                   certificates (.cert.json) and reports (.md)
+├── index/index.json            built from evidence/ by `headroom index`
+├── docs/                       the specification; docs/testnet/ holds the live receipt
+└── scripts/
+    ├── build-fixtures.sh       build the fixtures; --check compares with wasm/
+    ├── check-evidence.py       re-run every scenario, compare measurement hashes
+    ├── check-links.py          relative Markdown links resolve
+    └── testnet_proof.py        rebuild the registry boundary on testnet
 ```
 
 ---
@@ -120,6 +68,10 @@ itself. `index/` is measurements of **other people's contracts**, contributed by
 their authors or by reviewers, each with a certificate and a reproduction command.
 Keeping them apart means the project's self-proof cannot be confused with its
 ecosystem claims.
+
+At v0.1 no outside contract has been measured yet, so `index/index.json` is built from
+the project's own `evidence/` certificates — the fixtures, named as such in
+`docs/CAPACITY-INDEX.md`. Contributed measurements will live under `index/entries/`.
 
 ---
 
@@ -153,7 +105,7 @@ description should say so before the code is written.
 | certificates | same base name, `.cert.json` | `escrow-open-escrows.cert.json` |
 | reports | same base name, `.md` | `escrow-open-escrows.md` |
 | fixtures | the design noun | `registry`, `orderbook` |
-| limits | `<network>-p<protocol>-<slp>.json` | `mainnet-p29-slp0007.json` |
+| limits | `<network>-p<protocol>.json` | `mainnet-p30.json` |
 | index entries | `<org>-<contract>` | `acme-escrow` |
 
 The pattern is boring on purpose: a reader should be able to find the certificate for
